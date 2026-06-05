@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduSmart - Communication Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    .ml-18 { margin-left: 4.5rem; }
+    @media (max-width: 1024px) {
+      .ml-6, .ml-12, .ml-18 { margin-left: 0 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased font-sans">
+
+  <div class="flex min-h-screen">
+    
+    <aside class="w-64 bg-[#3B44F6] text-white flex flex-col justify-between p-4 shrink-0 shadow-xl">
+      <div>
+        <div class="flex items-center gap-3 px-2 py-4 mb-6">
+          <div class="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center">
+            <span class="text-xl">🎓</span>
+          </div>
+          <span class="text-xl font-bold tracking-wide">EDUSMART</span>
+        </div>
+
+        <nav class="space-y-1">
+          <a href="index.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> Dashboard</a>
+          <a href="usermanagement.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> User Management</a>
+          <a href="academic.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> Academic</a>
+          <a href="atendence.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> Attendance</a>
+          <a href="fees.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> Fees</a>
+          <a href="communication.html" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/15 font-medium shadow-inner"> Communication</a>
+          <a href="reports.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> Reports</a>
+          <a href="document.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> Documents</a>
+          <a href="settings.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> Settings</a>
+          <a href="" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> Approvals</a>
+        </nav>
+      </div>
+
+      <div class="pt-4 border-t border-white/10 space-y-3">
+        <div class="flex items-center gap-3 px-2">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=100" alt="Sarah Johnson" class="w-10 h-10 rounded-full object-cover border border-white/20" />
+          <div>
+            <h4 class="font-medium text-sm leading-none">Sarah Johnson</h4>
+            <span class="text-xs text-white/60">Teacher</span>
+          </div>
+        </div>
+        <button class="w-full flex items-center gap-3 px-4 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors text-left text-sm cursor-pointer">
+          <span>🚪</span> Logout
+        </button>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      
+      <header class="bg-white h-16 border-b border-slate-100 flex items-center justify-between px-8 shrink-0">
+        <div class="relative w-96">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+          <input type="text" placeholder="Search....../" class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#3B44F6]/20 transition-all" />
+        </div>
+        <div class="flex items-center gap-6">
+          <button class="relative text-slate-600 hover:text-slate-800 transition-colors cursor-pointer">
+            <span class="text-xl">🔔</span>
+            <span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full"></span>
+          </button>
+          <div class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=100" alt="Sarah Johnson" class="w-8 h-8 rounded-full object-cover" />
+            <div class="text-right">
+              <h4 class="font-medium text-xs text-slate-800 leading-none">Sarah Johnson</h4>
+              <span class="text-[10px] text-slate-400">Teacher</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-8 overflow-y-auto space-y-6">
+        
+        <div class="flex items-start justify-between">
+          <div>
+            <h1 class="text-2xl font-bold text-slate-900">Communication</h1>
+            <p class="text-sm text-slate-500 mt-0.5">Announcements, notifications and broadcasts</p>
+          </div>
+          <button class="bg-[#3B44F6] hover:bg-blue-700 text-white font-medium px-5 py-2.5 rounded-xl text-sm shadow-sm transition-all flex items-center gap-2 cursor-pointer">
+            <span>＋</span> New Announcememnt
+          </button>
+        </div>
+
+        <div class="inline-flex bg-[#EAF5F5] p-1.5 rounded-xl border border-teal-100/40">
+          <button onclick="switchTab('announcements')" id="tab-announcements" class="tab-btn px-5 py-2 rounded-lg font-medium text-sm transition-all flex items-center gap-2 bg-white text-slate-800 shadow-sm font-semibold cursor-pointer">
+            <span></span> Announcements
+          </button>
+          <button onclick="switchTab('notifications')" id="tab-notifications" class="tab-btn px-5 py-2 rounded-lg font-medium text-sm transition-all flex items-center gap-2 text-slate-600 hover:text-slate-900 cursor-pointer">
+            <span></span> Notifications
+          </button>
+          <button onclick="switchTab('broadcast')" id="tab-broadcast" class="tab-btn px-5 py-2 rounded-lg font-medium text-sm transition-all flex items-center gap-2 text-slate-600 hover:text-slate-900 cursor-pointer">
+            <span></span> Broadcast
+          </button>
+        </div>
+
+
+        <div id="content-announcements" class="tab-content space-y-4">
+          <div class="bg-white rounded-3xl p-6 border-l-[6px] border-red-500 border-y border-r border-slate-100 shadow-sm space-y-3">
+            <div class="flex items-center gap-3">
+              <h2 class="text-lg font-bold text-slate-800">Annual sports Day 2026</h2>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-red-50 text-red-600 border border-red-100">High</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-600 text-white">Published</span>
+            </div>
+            <p class="text-sm text-slate-500 leading-relaxed">We are excited to announce our annual sports day on April 25th, All students are encouraged to participate in atleast one event. Practice Sessions start from Monday.</p>
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-400 pt-1">
+              <span>👤 Everyone</span>
+              <span>📅 2026-04-10</span>
+              <span>By principal Johnson</span>
+              <span>⏰ Expires 2026-04-25</span>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 border-l-[6px] border-orange-500 border-y border-r border-slate-100 shadow-sm space-y-3">
+            <div class="flex items-center gap-3">
+              <h2 class="text-lg font-bold text-slate-800">Parent teacher conference schedula</h2>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-orange-50 text-orange-600 border border-orange-100">Medium</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-600 text-white">Published</span>
+            </div>
+            <p class="text-sm text-slate-500 leading-relaxed">The parent teacher conference is scheduled for April 20th.. Please book your slot via the parent portal. Sessions run from 9AM to 5PM.</p>
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-400 pt-1">
+              <span>👤 Parent, Staff</span>
+              <span>📅 2026-04-08</span>
+              <span>By Admin office</span>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 border-l-[6px] border-slate-400 border-y border-r border-slate-100 shadow-sm space-y-3">
+            <div class="flex items-center gap-3">
+              <h2 class="text-lg font-bold text-slate-800">Library Book Return Reminder</h2>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">Low</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-600 text-white">Published</span>
+            </div>
+            <p class="text-sm text-slate-500 leading-relaxed">The parent teacher conference is scheduled for April 20th.. Please book your slot via the parent portal. Sessions run from 9AM to 5PM.</p>
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-400 pt-1">
+              <span>👤 Student</span>
+              <span>📅 2026-04-08</span>
+              <span>By Library staff</span>
+            </div>
+          </div>
+        </div>
+
+
+        <div id="content-notifications" class="tab-content hidden bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
+          <div class="p-6 border-b border-slate-100">
+            <h3 class="text-base font-bold text-slate-900 mb-4">Today</h3>
+            <div class="space-y-5">
+              <div class="flex items-center justify-between">
+                <div class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 text-lg shrink-0">✓</div>
+                  <div>
+                    <h4 class="font-bold text-slate-800 text-base">New Admission Request</h4>
+                    <p class="text-sm text-slate-400">A new admission request has been submitted for Grade 5</p>
+                  </div>
+                </div>
+                <span class="text-sm font-semibold text-slate-800 shrink-0">08.30AM</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-full bg-amber-50 flex items-center justify-center text-amber-500 text-lg shrink-0">⚠</div>
+                  <div>
+                    <h4 class="font-bold text-slate-800 text-base">Fee payment overdue</h4>
+                    <p class="text-sm text-slate-400">12 students have overdue fee payments</p>
+                  </div>
+                </div>
+                <span class="text-sm font-semibold text-slate-800 shrink-0">07.15AM</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-full bg-amber-50 flex items-center justify-center text-amber-500 text-lg shrink-0">⚠</div>
+                  <div>
+                    <h4 class="font-bold text-slate-800 text-base">Attendance Alert</h4>
+                    <p class="text-sm text-slate-400">Attendance below 75% for 5 students this week.</p>
+                  </div>
+                </div>
+                <span class="text-sm font-semibold text-slate-800 shrink-0">09.00AM</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 bg-slate-50/50">
+            <h3 class="text-base font-bold text-slate-900 mb-4">Yesterday</h3>
+            <div class="space-y-5">
+              <div class="flex items-center justify-between">
+                <div class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 text-lg shrink-0">ℹ</div>
+                  <div>
+                    <h4 class="font-bold text-slate-800 text-base">System update</h4>
+                    <p class="text-sm text-slate-400">A new admission request has been submitted for Grade 5</p>
+                  </div>
+                </div>
+                <span class="text-sm font-semibold text-slate-800 shrink-0">08.30AM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div id="content-broadcast" class="tab-content hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <section class="lg:col-span-7 bg-white rounded-3xl p-6 border border-slate-100 shadow-sm space-y-6">
+            <div class="flex items-center gap-2 text-slate-800 font-semibold text-base">
+              <span>📡</span>
+              <h2>Send Broadcast</h2>
+            </div>
+
+            <div class="space-y-3">
+              <label class="block text-sm font-semibold text-slate-700">Broadcast channel</label>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <button type="button" onclick="selectChannel('email')" id="channel-email" class="channel-card flex flex-col items-start p-4 border-2 border-[#3B44F6] bg-blue-50/10 rounded-2xl text-left cursor-pointer">
+                  <span class="text-slate-700 font-medium mb-1">✉️ Email</span>
+                  <span class="text-xs text-slate-400 leading-tight">Send rich HTML email to selected groups.</span>
+                </button>
+                <button type="button" onclick="selectChannel('sms')" id="channel-sms" class="channel-card flex flex-col items-start p-4 border border-slate-200 rounded-2xl text-left hover:border-slate-300 transition-all cursor-pointer">
+                  <span class="text-slate-700 font-medium mb-1">💬 SMS</span>
+                  <span class="text-xs text-slate-400 leading-tight">Send SMS to registered phone numbers.</span>
+                </button>
+                <button type="button" onclick="selectChannel('both')" id="channel-both" class="channel-card flex flex-col items-start p-4 border border-slate-200 rounded-2xl text-left hover:border-slate-300 transition-all cursor-pointer">
+                  <span class="text-slate-700 font-medium mb-1">📡 Email & SMS</span>
+                  <span class="text-xs text-slate-400 leading-tight">Multi channel broadcast to maximum reach.</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <label class="block text-sm font-semibold text-slate-700">Recipient Group</label>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <button type="button" onclick="toggleRecipient('students')" id="recipient-students" class="recipient-checkbox flex items-center justify-between p-3.5 border border-slate-200 bg-slate-50 hover:bg-slate-100/70 rounded-xl transition-all cursor-pointer">
+                  <div class="flex items-center gap-2.5 text-sm font-medium text-slate-700"><span class="text-slate-400">👥</span> All Students</div>
+                  <span class="text-sm font-semibold text-slate-600 bg-white px-2.5 py-0.5 rounded-md border border-slate-100">512</span>
+                </button>
+                <button type="button" onclick="toggleRecipient('parents')" id="recipient-parents" class="recipient-checkbox flex items-center justify-between p-3.5 border border-slate-200 bg-slate-50 hover:bg-slate-100/70 rounded-xl transition-all cursor-pointer">
+                  <div class="flex items-center gap-2.5 text-sm font-medium text-slate-700"><span class="text-slate-400">👥</span> All Parents</div>
+                  <span class="text-sm font-semibold text-slate-600 bg-white px-2.5 py-0.5 rounded-md border border-slate-100">248</span>
+                </button>
+                <button type="button" onclick="toggleRecipient('staff')" id="recipient-staff" class="recipient-checkbox flex items-center justify-between p-3.5 border border-slate-200 bg-slate-50 hover:bg-slate-100/70 rounded-xl transition-all cursor-pointer">
+                  <div class="flex items-center gap-2.5 text-sm font-medium text-slate-700"><span class="text-slate-400">👥</span> All Staff</div>
+                  <span class="text-sm font-semibold text-slate-600 bg-white px-2.5 py-0.5 rounded-md border border-slate-100">47</span>
+                </button>
+                <button type="button" onclick="toggleRecipient('specific')" id="recipient-specific" class="recipient-checkbox flex items-center justify-between p-3.5 border border-slate-200 bg-slate-50 hover:bg-slate-100/70 rounded-xl transition-all cursor-pointer">
+                  <div class="flex items-center gap-2.5 text-sm font-medium text-slate-700"><span class="text-slate-400">👥</span> Specific class</div>
+                  <span class="text-sm font-semibold text-slate-600 bg-white px-2.5 py-0.5 rounded-md border border-slate-100">32</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label for="subject-field" class="block text-sm font-semibold text-slate-700">Subject</label>
+              <input type="text" id="subject-field" placeholder="Eg Term 2 Fee Reminder" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#3B44F6]/20 placeholder:text-slate-300" />
+            </div>
+
+            <div class="space-y-2">
+              <label for="message-field" class="block text-sm font-semibold text-slate-700">Message</label>
+              <textarea id="message-field" rows="4" placeholder="Write your message........." class="w-full border border-slate-200 rounded-xl p-4 text-sm focus:outline-none focus:ring-2 focus:ring-[#3B44F6]/20 placeholder:text-slate-300 resize-none"></textarea>
+            </div>
+
+            <div class="flex justify-center pt-2">
+              <button type="button" onclick="submitBroadcast()" class="bg-[#3B44F6] hover:bg-blue-700 text-white font-medium px-8 py-3 rounded-xl text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer">
+                <span>🚀</span> Send Broadcast
+              </button>
+            </div>
+          </section>
+
+          <section class="lg:col-span-5 bg-white rounded-3xl p-6 border border-slate-100 shadow-sm space-y-6">
+            <div class="flex items-center gap-2 text-slate-800 font-semibold text-base">
+              <span>📊</span>
+              <h2>Stats Broadcast</h2>
+            </div>
+
+            <div class="space-y-4">
+              <div class="bg-slate-50 border-l-[6px] border-emerald-500 rounded-2xl p-5 flex items-center gap-4 shadow-sm">
+                <div class="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600 text-xl font-bold">👥</div>
+                <div>
+                  <h3 id="stat-recipients" class="text-2xl font-bold text-slate-800">0</h3>
+                  <p class="text-xs text-slate-400 font-medium">Recipients Selected</p>
+                </div>
+              </div>
+
+              <div class="bg-slate-50 border-l-[6px] border-blue-600 rounded-2xl p-5 flex items-center gap-4 shadow-sm ml-6">
+                <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 text-xl font-bold">⬆️</div>
+                <div>
+                  <h3 class="text-2xl font-bold text-slate-800">807</h3>
+                  <p class="text-xs text-slate-400 font-medium">Total Sent Log</p>
+                </div>
+              </div>
+
+              <div class="bg-slate-50 border-l-[6px] border-purple-500 rounded-2xl p-5 flex items-center gap-4 shadow-sm ml-12">
+                <div class="w-12 h-12 bg-purple-50 rounded-xl flex items-center justify-center text-purple-600 text-xl font-bold">✉️</div>
+                <div>
+                  <h3 class="text-2xl font-bold text-slate-800">3</h3>
+                  <p class="text-xs text-slate-400 font-medium">Email Campaigns</p>
+                </div>
+              </div>
+
+              <div class="bg-slate-50 border-l-[6px] border-amber-500 rounded-2xl p-5 flex items-center gap-4 shadow-sm ml-18">
+                <div class="w-12 h-12 bg-amber-50 rounded-xl flex items-center justify-center text-amber-500 text-xl font-bold">💬</div>
+                <div>
+                  <h3 class="text-2xl font-bold text-slate-800">1</h3>
+                  <p class="text-xs text-slate-400 font-medium">SMS Sent</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    let currentChannel = 'email';
+    const activeRecipients = new Set();
+    const groupCapacities = { students: 512, parents: 248, staff: 47, specific: 32 };
+
+    // Core Tab Switcher Controller
+    function switchTab(tabId) {
+      // 1. Reset all tab button styles
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-slate-800', 'shadow-sm', 'font-semibold');
+        btn.classList.add('text-slate-600', 'hover:text-slate-900');
+      });
+      
+      // 2. Apply active styles to the chosen tab button
+      const currentActiveBtn = document.getElementById(`tab-${tabId}`);
+      currentActiveBtn.classList.remove('text-slate-600', 'hover:text-slate-900');
+      currentActiveBtn.classList.add('bg-white', 'text-slate-800', 'shadow-sm', 'font-semibold');
+
+      // 3. Hide all page contents and show the chosen section
+      document.querySelectorAll('.tab-content').forEach(content => {
+        content.classList.add('hidden');
+      });
+      document.getElementById(`content-${tabId}`).classList.remove('hidden');
+    }
+
+    // Broadcast Channel Selection handler
+    function selectChannel(channelId) {
+      currentChannel = channelId;
+      document.querySelectorAll('.channel-card').forEach(card => {
+        card.classList.remove('border-[#3B44F6]', 'bg-blue-50/10');
+        card.classList.add('border-slate-200');
+      });
+      const selectedActiveCard = document.getElementById(`channel-${channelId}`);
+      selectedActiveCard.classList.remove('border-slate-200');
+      selectedActiveCard.classList.add('border-[#3B44F6]', 'bg-blue-50/10');
+    }
+
+    // Broadcast Group Recipient checkbox logic
+    function toggleRecipient(groupId) {
+      const targetedElement = document.getElementById(`recipient-${groupId}`);
+      if (activeRecipients.has(groupId)) {
+        activeRecipients.delete(groupId);
+        targetedElement.classList.remove('border-[#3B44F6]', 'bg-blue-50/20');
+        targetedElement.classList.add('border-slate-200', 'bg-slate-50');
+      } else {
+        activeRecipients.add(groupId);
+        targetedElement.classList.remove('border-slate-200', 'bg-slate-50');
+        targetedElement.classList.add('border-[#3B44F6]', 'bg-blue-50/20');
+      }
+      recalculateStats();
+    }
+
+    function recalculateStats() {
+      let grandTotal = 0;
+      activeRecipients.forEach(group => { grandTotal += groupCapacities[group]; });
+      document.getElementById('stat-recipients').textContent = grandTotal > 0 ? `${grandTotal}+` : '0';
+    }
+
+    function submitBroadcast() {
+      const subjectText = document.getElementById('subject-field').value.trim();
+      const messageBody = document.getElementById('message-field').value.trim();
+      if (activeRecipients.size === 0) {
+        alert('Please choose at least one recipient group.');
+        return;
+      }
+      if (!subjectText || !messageBody) {
+        alert('Please fill out both the Subject and Message fields.');
+        return;
+      }
+      alert(`🚀 Broadcast Dispatched!\nChannel: ${currentChannel.toUpperCase()}\nGroups: ${Array.from(activeRecipients).join(', ')}`);
+      document.getElementById('subject-field').value = '';
+      document.getElementById('message-field').value = '';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSmart - User Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --sidebar-bg: #3B4CB8;
+            --sidebar-active: #5063DF;
+            --bg-color: #F4F9F9;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --active-green: #10B981;
+            --inactive-gray: #64748B;
+            --border-color: #E2E8F0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- SIDEBAR STYLE --- */
+        .sidebar {
+            width: 260px;
+            background-color: var(--sidebar-bg);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 0;
+        }
+
+        .logo {
+            padding: 10px 24px;
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .menu-item {
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            background-color: var(--sidebar-active);
+            color: white;
+            border-top-right-radius: 20px;
+            border-bottom-right-radius: 20px;
+            margin-right: 15px;
+        }
+
+        /* --- MAIN CONTENT STYLE --- */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        /* Top Header */
+        .header {
+            background-color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .search-bar-top {
+            background-color: #F1F5F9;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            width: 400px;
+            font-size: 14px;
+        }
+
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .profile-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* Dashboard Container */
+        .container {
+            padding: 40px;
+        }
+
+        .page-title-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .page-title h2 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .page-title p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-outline {
+            background-color: white;
+            color: var(--text-dark);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-primary {
+            background-color: #2563EB;
+            color: white;
+        }
+
+        /* Tabs (Students, Staff, Parents) */
+        .tabs {
+            display: inline-flex;
+            background-color: #E2E8F0;
+            padding: 6px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            gap: 5px;
+        }
+
+        .tab {
+            padding: 8px 18px;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .tab.active {
+            background-color: white;
+            color: var(--text-dark);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .tab span {
+            background-color: #E2E8F0;
+            color: #475569;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 12px;
+            margin-left: 5px;
+        }
+
+        .tab.active span {
+            background-color: #E0E7FF;
+            color: #4F46E5;
+        }
+
+        /* Filters Section */
+        .filters-section {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .search-table {
+            position: relative;
+            width: 300px;
+        }
+
+        .search-table input {
+            width: 100%;
+            padding: 10px 15px 10px 35px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .search-table i {
+            position: absolute;
+            left: 12px;
+            top: 52%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .filter-dropdowns {
+            display: flex;
+            gap: 15px;
+        }
+
+        .filter-dropdowns select {
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: white;
+            color: var(--text-dark);
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* --- TABLE STYLE --- */
+        .table-container {
+            background-color: white;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background-color: #F8FAFC;
+            color: var(--text-muted);
+            font-size: 12px;
+            text-transform: uppercase;
+            padding: 15px 20px;
+            font-weight: 600;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        td {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        .student-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .student-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .student-name {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .student-email {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .badge-grade {
+            background-color: #EFF6FF;
+            color: #1E40AF;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .guardian-relationship {
+            font-size: 12px;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .status-badge.active {
+            background-color: #D1FAE5;
+            color: #065F46;
+        }
+        .status-badge.active::before { background-color: var(--active-green); }
+
+        .status-badge.inactive {
+            background-color: #F1F5F9;
+            color: #334155;
+        }
+        .status-badge.inactive::before { background-color: var(--inactive-gray); }
+
+        .action-icons i {
+            cursor: pointer;
+            margin-right: 15px;
+            font-size: 16px;
+            transition: color 0.2s;
+        }
+
+        .action-icons .fa-edit { color: var(--text-muted); }
+        .action-icons .fa-edit:hover { color: #2563EB; }
+        .action-icons .fa-trash { color: #EF4444; }
+        .action-icons .fa-trash:hover { color: #DC2626; }
+
+        /* --- MODAL STYLE --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.open {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .modal-box {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 450px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .modal-box h3 { margin-bottom: 20px; }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fa-solid <i class="fa-solid fa-graduation-cap"></i> EduSmart
+        </div>
+        <a href="index.html" class="menu-item"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+        <a href="usermanagement.html" class="menu-item active"><i class="fa-solid fa-user-group"></i> User Management</a>
+        <a href="academic.html" class="menu-item"><i class="fa-solid fa-book-open"></i> Academic</a>
+        <a href="#" class="menu-item"><i class="fa-solid fa-calendar-days"></i> Attendance</a>
+        <a href="#" class="menu-item"><i class="fa-solid fa-credit-card"></i> Fees</a>
+        <a href="#" class="menu-item"><i class="fa-solid fa-comment-dots"></i> Communication</a>
+        <a href="#" class="menu-item"><i class="fa-solid fa-chart-simple"></i> Reports</a>
+        <a href="#" class="menu-item"><i class="fa-solid fa-folder"></i> Documents</a>
+        <a href="#" class="menu-item"><i class="fa-solid fa-gear"></i> Settings</a>
+        <a href="#" class="menu-item"><i class="fa-solid fa-circle-check"></i> Approvals</a>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <input type="text" class="search-bar-top" placeholder="Search...../">
+            <div class="profile-section">
+                <i class="fa-regular fa-bell" style="font-size: 20px; cursor: pointer;"></i>
+                <div class="profile-info">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150" alt="Teacher Avatar" class="profile-img">
+                    <div>
+                        <div style="font-weight: 600; font-size: 14px;">Sarah Johnson</div>
+                        <div style="color: var(--text-muted); font-size: 12px;">Teacher</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="page-title-section">
+                <div class="page-title">
+                    <h2>User Management</h2>
+                    <p>Manage Students, Staffs and parents across the school</p>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-outline" onclick="triggerImport()"><i class="fa-solid fa-upload"></i> Import Excel</button>
+                    <button class="btn btn-primary" onclick="openModal()"><i class="fa-solid fa-plus"></i> Add Student</button>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <div class="tab active">Students <span id="student-count">0</span></div>
+                <div class="tab">Staff <span>10</span></div>
+                <div class="tab">Parents <span>05</span></div>
+            </div>
+
+            <div class="filters-section">
+                <div class="search-table">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="tableSearch" onkeyup="searchTable()" placeholder="Search by name or ID...">
+                </div>
+                <div class="filter-dropdowns">
+                    <select id="filterGrade" onchange="filterData()">
+                        <option value="">All Grade</option>
+                        <option value="Grade 4">Grade 4</option>
+                        <option value="Grade 5">Grade 5</option>
+                        <option value="Grade 6">Grade 6</option>
+                        <option value="Grade 7">Grade 7</option>
+                    </select>
+                    <select id="filterStatus" onchange="filterData()">
+                        <option value="">All Status</option>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student Details</th>
+                            <th>Student ID</th>
+                            <th>Grade/Class</th>
+                            <th>Guardian</th>
+                            <th>Status</th>
+                            <th>Joined Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTableBody">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <input type="file" id="excelInput" style="display: none;" accept=".xlsx, .xls, .csv" onchange="handleExcelImport()">
+
+    <div class="modal-overlay" id="studentModal">
+        <div class="modal-box">
+            <h3 id="modalTitle">Add Student</h3>
+            <form id="studentForm" onsubmit="saveStudent(event)">
+                <input type="hidden" id="editStudentId">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="studentName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="studentEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Grade / Class</label>
+                    <select id="studentGrade" required>
+                        <option value="Grade 4 - A">Grade 4 - A</option>
+                        <option value="Grade 5 - A">Grade 5 - A</option>
+                        <option value="Grade 6 - B">Grade 6 - B</option>
+                        <option value="Grade 7 - C">Grade 7 - C</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Guardian Name</label>
+                    <input type="text" id="guardianName" required>
+                </div>
+                <div class="form-group">
+                    <label>Guardian Relation</label>
+                    <select id="guardianRelation" required>
+                        <option value="Father">Father</option>
+                        <option value="Mother">Mother</option>
+                        <option value="Guardian">Guardian</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="studentStatus" required>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Initial Mock Database setup to match snapshot UI state
+        let students = [
+            { id: "STU-24001", name: "Alex Johnson", email: "alex.j@example.com", grade: "Grade 5 - A", guardian: "Michael Johnson", relation: "Father", status: "Active", date: "Oct 24, 2023", avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150" },
+            { id: "STU-24002", name: "Sarah Williams", email: "sarah.w@example.com", grade: "Grade 6 - B", guardian: "Emma Williams", relation: "Mother", status: "Inactive", date: "Oct 22, 2023", avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150" },
+            { id: "STU-24003", name: "David Chen", email: "david.c@example.com", grade: "Grade 4 - A", guardian: "Robert Chen", relation: "Father", status: "Active", date: "Oct 18, 2023", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150" },
+            { id: "STU-24004", name: "Maya Patel", email: "maya.p@example.com", grade: "Grade 7 - C", guardian: "Sanjay Patel", relation: "Father", status: "Active", date: "Oct 15, 2023", avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150" },
+            // --- NEWLY ADDED FROM SECOND SCREENSHOT ---
+            { id: "STU-24005", name: "Lucas Silva", email: "lucas.s@example.com", grade: "Grade 5 - A", guardian: "Maria Silva", relation: "Mother", status: "Active", date: "Oct 10, 2023", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150" },
+            { id: "STU-24006", name: "Amina Okafor", email: "amina.o@example.com", grade: "Grade 6 - A", guardian: "Chinedu Okafor", relation: "Father", status: "Active", date: "Oct 08, 2023", avatar: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=150" },
+            { id: "STU-24007", name: "Omar Hassan", email: "omar.h@example.com", grade: "Grade 4 - B", guardian: "Layla Hassan", relation: "Mother", status: "Active", date: "Oct 06, 2023", avatar: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150" },
+            { id: "STU-24008", name: "Yuki Tanaka", email: "yuki.t@example.com", grade: "Grade 7 - A", guardian: "Ken Tanaka", relation: "Father", status: "Inactive", date: "Oct 04, 2023", avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150" },
+            { id: "STU-24009", name: "Noah Fischer", email: "noah.f@example.com", grade: "Grade 5 - B", guardian: "Hannah Fischer", relation: "Mother", status: "Active", date: "Oct 02, 2023", avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150" },
+            { id: "STU-24010", name: "Isabella Cruz", email: "isabella.c@example.com", grade: "Grade 8 - A", guardian: "Daniel Cruz", relation: "Father", status: "Active", date: "Sep 29, 2023", avatar: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=150" },
+            { id: "STU-24011", name: "Arjun Mehta", email: "arjun.m@example.com", grade: "Grade 3 - A", guardian: "Priya Mehta", relation: "Mother", status: "Active", date: "Sep 26, 2023", avatar: "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=150" },
+            { id: "STU-24012", name: "Chloe Adams", email: "chloe.a@example.com", grade: "Grade 6 - C", guardian: "Rachel Adams", relation: "Mother", status: "Inactive", date: "Sep 24, 2023", avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150" },
+            { id: "STU-24013", name: "Kwame Mensah", email: "kwame.m@example.com", grade: "Grade 5 - C", guardian: "Abena Mensah", relation: "Mother", status: "Active", date: "Sep 22, 2023", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150" }
+        
+        
+        ];
+
+        // Primary initialization function
+        function renderTable(dataArray = students) {
+            const tbody = document.getElementById('studentTableBody');
+            tbody.innerHTML = '';
+            
+            dataArray.forEach(student => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>
+                        <div class="student-profile">
+                            <img src="${student.avatar}" class="student-avatar" alt="Avatar">
+                            <div>
+                                <div class="student-name">${student.name}</div>
+                                <div class="student-email">${student.email}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${student.id}</td>
+                    <td><span class="badge-grade">${student.grade}</span></td>
+                    <td>
+                        ${student.guardian}
+                        <span class="guardian-relationship">${student.relation}</span>
+                    </td>
+                    <td>
+                        <span class="status-badge ${student.status.toLowerCase()}">${student.status}</span>
+                    </td>
+                    <td>${student.date}</td>
+                    <td class="action-icons">
+                        <i class="fa-regular fa-edit" onclick="editStudent('${student.id}')" title="Edit"></i>
+                        <i class="fa-regular fa-trash-can" onclick="deleteStudent('${student.id}')" title="Delete"></i>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            // Update UI count tag dynamically
+            document.getElementById('student-count').innerText = students.length;
+        }
+
+        // --- FILTER & SEARCH SYSTEM ---
+        function filterData() {
+            const gradeVal = document.getElementById('filterGrade').value;
+            const statusVal = document.getElementById('filterStatus').value;
+            const searchVal = document.getElementById('tableSearch').value.toLowerCase();
+
+            const filtered = students.filter(student => {
+                const matchesGrade = gradeVal === "" || student.grade.includes(gradeVal);
+                const matchesStatus = statusVal === "" || student.status.toLowerCase() === statusVal.toLowerCase();
+                const matchesSearch = student.name.toLowerCase().includes(searchVal) || student.id.toLowerCase().includes(searchVal);
+                
+                return matchesGrade && matchesStatus && matchesSearch;
+            });
+
+            renderTable(filtered);
+        }
+
+        function searchTable() {
+            filterData(); // Runs centralized processing filter stack
+        }
+
+        // --- CREATE / UPDATE SYSTEM ---
+        function openModal() {
+            document.getElementById('modalTitle').innerText = "Add Student";
+            document.getElementById('studentForm').reset();
+            document.getElementById('editStudentId').value = "";
+            document.getElementById('studentModal').classList.add('open');
+        }
+
+        function closeModal() {
+            document.getElementById('studentModal').classList.remove('open');
+        }
+
+        function saveStudent(event) {
+            event.preventDefault();
+            const id = document.getElementById('editStudentId').value;
+            const name = document.getElementById('studentName').value;
+            const email = document.getElementById('studentEmail').value;
+            const grade = document.getElementById('studentGrade').value;
+            const guardian = document.getElementById('guardianName').value;
+            const relation = document.getElementById('guardianRelation').value;
+            const status = document.getElementById('studentStatus').value;
+
+            if (id) {
+                // Update Logic
+                const studentIndex = students.findIndex(s => s.id === id);
+                students[studentIndex] = { ...students[studentIndex], name, email, grade, guardian, relation, status };
+            } else {
+                // Create Logic
+                const nextId = "STU-" + (24000 + students.length + 1);
+                const options = { month: 'short', day: 'numeric', year: 'numeric' };
+                const today = new Date().toLocaleDateString("en-US", options);
+                
+                students.push({
+                    id: nextId,
+                    name, email, grade, guardian, relation, status,
+                    date: today,
+                    avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150" // Placeholder avatar for custom uploads
+                });
+            }
+
+            closeModal();
+            renderTable();
+        }
+
+        function editStudent(id) {
+            const student = students.find(s => s.id === id);
+            if (!student) return;
+
+            document.getElementById('modalTitle').innerText = "Edit Student";
+            document.getElementById('editStudentId').value = student.id;
+            document.getElementById('studentName').value = student.name;
+            document.getElementById('studentEmail').value = student.email;
+            document.getElementById('studentGrade').value = student.grade;
+            document.getElementById('guardianName').value = student.guardian;
+            document.getElementById('guardianRelation').value = student.relation;
+            document.getElementById('studentStatus').value = student.status;
+
+            document.getElementById('studentModal').classList.add('open');
+        }
+
+        // --- DELETE SYSTEM ---
+        function deleteStudent(id) {
+            if(confirm(`Are you sure you want to delete registry ID record ${id}?`)) {
+                students = students.filter(student => student.id !== id);
+                renderTable();
+            }
+        }
+
+        // --- EXCEL IMPORT TRIGGER ---
+        function triggerImport() {
+            document.getElementById('excelInput').click();
+        }
+
+        function handleExcelImport() {
+            const fileInput = document.getElementById('excelInput');
+            if (fileInput.files.length > 0) {
+                alert(`File "${fileInput.files[0].name}" uploaded successfully!\n\nIntegration tip: Hook up an Excel library parser like SheetJS (xlsx.js) here to directly process records asynchronously.`);
+                fileInput.value = ''; // Clean input element state
+            }
+        }
+
+        // Bootstrapping UI runtime rendering state
+        window.onload = () => renderTable();
+    </script>
+</body>
+</html>

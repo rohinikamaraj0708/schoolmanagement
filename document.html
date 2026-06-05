@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduSmart - Documents Management</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    .ml-18 { margin-left: 4.5rem; }
+    @media (max-width: 1024px) {
+      .ml-6, .ml-12, .ml-18 { margin-left: 0 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased font-sans">
+
+  <div class="flex min-h-screen">
+    
+    <!-- LEFT SIDEBAR -->
+    <aside class="w-64 bg-[#3B44F6] text-white flex flex-col justify-between p-4 shrink-0 shadow-xl">
+      <div>
+        <div class="flex items-center gap-3 px-2 py-4 mb-6">
+          <div class="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center">
+            <span class="text-xl">🎓</span>
+          </div>
+          <span class="text-xl font-bold tracking-wide">EDUSMART</span>
+        </div>
+
+        <nav class="space-y-1">
+          <a href="index.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> Dashboard</a>
+          <a href="usermanagement.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> User Management</a>
+          <a href="academic.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> Academic</a>
+          <a href="atendence.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> Attendance</a>
+          <a href="fees.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> Fees</a>
+          <a href="communication.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors">Communication</a>
+          <a href="reports.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> Reports</a>
+          <a href="document.html" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/15 font-medium shadow-inner"> Documents</a>
+          <a href="settings.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> Settings</a>
+          <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> Approvals</a>
+        </nav>
+      </div>
+
+      <div class="pt-4 border-t border-white/10 space-y-3">
+        <div class="flex items-center gap-3 px-2">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=100" alt="Sarah Johnson" class="w-10 h-10 rounded-full object-cover border border-white/20" />
+          <div>
+            <h4 class="font-medium text-sm leading-none">Sarah Johnson</h4>
+            <span class="text-xs text-white/60">Teacher</span>
+          </div>
+        </div>
+        <button class="w-full flex items-center gap-3 px-4 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors text-left text-sm cursor-pointer">
+          <span>🚪</span> Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <div class="flex-1 flex flex-col min-w-0">
+      
+      <!-- TOP NAVIGATION BAR -->
+      <header class="bg-white h-16 border-b border-slate-100 flex items-center justify-between px-8 shrink-0">
+        <div class="relative w-96">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+          <input type="text" placeholder="Search....../" class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#3B44F6]/20 transition-all" />
+        </div>
+        <div class="flex items-center gap-6">
+          <button class="relative text-slate-600 hover:text-slate-800 transition-colors cursor-pointer">
+            <span class="text-xl">🔔</span>
+            <span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full"></span>
+          </button>
+          <div class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=100" alt="Sarah Johnson" class="w-8 h-8 rounded-full object-cover" />
+            <div class="text-right">
+              <h4 class="font-medium text-xs text-slate-800 leading-none">Sarah Johnson</h4>
+              <span class="text-[10px] text-slate-400">Teacher</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- SCROLLABLE WORKSPACE CONTAINER -->
+      <main class="flex-1 p-8 overflow-y-auto space-y-6">
+        
+        <!-- TITLE BLOCK HEADLINE SECTION -->
+        <div class="flex items-start justify-between">
+          <div>
+            <h1 class="text-2xl font-bold text-slate-900">Documents</h1>
+            <p class="text-sm text-slate-500 mt-0.5">Manage students records,certificates and uploaded files</p>
+          </div>
+          <button onclick="exportToExcel()" class="bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold px-5 py-2.5 rounded-xl text-sm shadow-sm transition-all flex items-center gap-2 cursor-pointer">
+            <span class="text-xs">📤</span> Export Excel
+          </button>
+        </div>
+
+        <!-- STATS KPI BLOCKS DISPLAY GRID -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white rounded-2xl p-6 border-l-[6px] border-blue-600 border-y border-r border-slate-100 shadow-xs flex flex-col justify-center min-h-[110px]">
+            <span id="stat-total" class="text-2xl font-bold text-blue-600 leading-none">0</span>
+            <span class="text-xs text-slate-400 font-semibold mt-2.5 tracking-wide">Total Documents</span>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border-l-[6px] border-blue-600 border-y border-r border-slate-100 shadow-xs flex flex-col justify-center min-h-[110px]">
+            <span id="stat-certs" class="text-2xl font-bold text-blue-600 leading-none">0</span>
+            <span class="text-xs text-slate-400 font-semibold mt-2.5 tracking-wide">Total Certificates</span>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border-l-[6px] border-blue-600 border-y border-r border-slate-100 shadow-xs flex flex-col justify-center min-h-[110px]">
+            <span id="stat-records" class="text-2xl font-bold text-blue-600 leading-none">0</span>
+            <span class="text-xs text-slate-400 font-semibold mt-2.5 tracking-wide">Students Records</span>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border-l-[6px] border-blue-600 border-y border-r border-slate-100 shadow-xs flex flex-col justify-center min-h-[110px]">
+            <span id="stat-other" class="text-2xl font-bold text-blue-600 leading-none">0</span>
+            <span class="text-xs text-slate-400 font-semibold mt-2.5 tracking-wide">Other files</span>
+          </div>
+        </div>
+
+        <!-- RECIPIENT AND CATEGORY FILTER ROW -->
+        <div class="flex flex-wrap items-center gap-2 bg-[#EBF4F6]/50 p-1.5 rounded-xl inline-flex border border-teal-50/20">
+          <button onclick="changeCategoryFilter('all')" id="filter-all" class="cat-filter-btn px-4 py-2 bg-white text-slate-800 font-bold shadow-xs rounded-xl text-xs flex items-center gap-2 cursor-pointer transition-all">
+            <span>📁</span> All documents
+          </button>
+          <button onclick="changeCategoryFilter('Student Record')" id="filter-records" class="cat-filter-btn px-4 py-2 text-slate-600 hover:text-slate-800 font-semibold rounded-xl text-xs flex items-center gap-2 cursor-pointer transition-all">
+            <span>📁</span> Student records
+          </button>
+          <button onclick="changeCategoryFilter('Certificates')" id="filter-certs" class="cat-filter-btn px-4 py-2 text-slate-600 hover:text-slate-800 font-semibold rounded-xl text-xs flex items-center gap-2 cursor-pointer transition-all">
+            <span>🏅</span> Certificates
+          </button>
+        </div>
+
+        <!-- SEARCH AND DROP-DOWN FILTER CONTROLS -->
+        <div class="flex flex-wrap gap-4 items-center pt-1">
+          <div class="relative w-80">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
+            <input type="text" id="document-search-input" oninput="renderDocumentsDOM()" placeholder="Search Student or roll no......" class="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-4 py-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#3B44F6]/20 transition-all placeholder:text-slate-300 shadow-2xs" />
+          </div>
+          <div class="relative">
+            <select class="appearance-none bg-white border border-slate-200 rounded-xl pl-9 pr-10 py-2.5 text-xs font-semibold text-slate-700 focus:outline-none shadow-2xs cursor-pointer">
+              <option> All Types</option>
+            </select>
+            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none text-[10px]">▼</span>
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none text-xs">📅</span>
+          </div>
+        </div>
+
+        <!-- MASTER CONTAINER FOR STACKED DIRECTORY FILE CARDS -->
+        <div id="documents-list-view-target" class="bg-white rounded-3xl border border-slate-100 shadow-xs overflow-hidden divide-y divide-slate-100">
+          <!-- Populated dynamically via JavaScript render pipeline -->
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- APPLICATION ENGINE AND ACTIONS LOGIC -->
+  <script>
+    // Module Global Context Workspace Filter Variable
+    let currentActiveCategory = 'all';
+
+    // The Master Application Database Model State Arrays populated directly from visual mock data screenshots
+    let globalDocumentsData = [
+      { id: 1, title: 'Enrollment Certificate - Liam Smith', meta: 'Liam smith . 2026-03-01 . 245KB . By Admin Office', type: 'Certificates', badgeClass: 'bg-emerald-50 text-emerald-600 border border-emerald-100', icon: '📄', iconBg: 'bg-red-50 text-red-400' },
+      { id: 2, title: 'Grade 6 Report Card - Emily Brown', meta: 'Emily Brown . 2-026-02-28 . 180KB . By Robert Chen', type: 'Report Card', category: 'Student Record', badgeClass: 'bg-purple-50 text-purple-600 border border-purple-100', icon: '📄', iconBg: 'bg-red-50 text-red-400' },
+      { id: 3, title: 'School Calendar 2026', meta: '2026-01-10 . 520KB . By Principal', type: 'Other', badgeClass: 'bg-cyan-50 text-cyan-600 border border-cyan-100', icon: '📄', iconBg: 'bg-red-50 text-red-400' },
+      { id: 4, title: 'Staff Handbook 2026', meta: '2026-01-05 . 1.2MB . By HR Department', type: 'Other', badgeClass: 'bg-cyan-50 text-cyan-600 border border-cyan-100', icon: '📄', iconBg: 'bg-red-50 text-red-400' },
+      { id: 5, title: 'Student ID - Noah Johnson', meta: 'Noah Johnson . 2026-04-01 . 95KB . By Admin Office', type: 'ID Card', category: 'Student Record', badgeClass: 'bg-amber-50 text-amber-600 border border-amber-100', icon: '📝', iconBg: 'bg-sky-50 text-sky-400' },
+      { id: 6, title: 'Merit Certificate - Emily Brown', meta: 'Emily Brown . 2026-03-15 . 210KB . By Principal', type: 'Certificates', badgeClass: 'bg-emerald-50 text-emerald-600 border border-emerald-100', icon: '📄', iconBg: 'bg-red-50 text-red-400' },
+      { id: 7, title: 'Attendance Certificate - Noah Johnson', meta: 'Noah Johnson . 2026-03-20 . 195KB . By Admin Office', type: 'Certificates', badgeClass: 'bg-emerald-50 text-emerald-600 border border-emerald-100', icon: '📄', iconBg: 'bg-red-50 text-red-400' },
+      { id: 8, title: 'Grade 5 Report Card - Ethan Jones', meta: 'Ethan Jones . 2026-02-10 . 165KB . By Sarah Connor', type: 'Report Card', category: 'Student Record', badgeClass: 'bg-purple-50 text-purple-600 border border-purple-100', icon: '📄', iconBg: 'bg-red-50 text-red-400' },
+      { id: 9, title: 'Staff Attendance Sheet - April', meta: '2026-04-01 . 88KB . By HR Department', type: 'Other', badgeClass: 'bg-cyan-50 text-cyan-600 border border-cyan-100', icon: '📋', iconBg: 'bg-teal-50 text-teal-500' }
+    ];
+
+    // Bootstrap Initial Runtime Application State Engine
+    document.addEventListener("DOMContentLoaded", () => {
+      rebuildStatisticsCounters();
+      renderDocumentsDOM();
+    });
+
+    // RECALCULATE LOGIC ENGINE: Evaluates dataset items to set structural UI counters
+    function rebuildStatisticsCounters() {
+      const aggregateCount = globalDocumentsData.length;
+      
+      // Categorization match evaluations mirroring spreadsheet criteria
+      const certificatesCount = globalDocumentsData.filter(d => d.type === 'Certificates').length;
+      const studentRecordsCount = globalDocumentsData.filter(d => d.category === 'Student Record' || d.type === 'Report Card' || d.type === 'ID Card').length;
+      const otherFilesCount = globalDocumentsData.filter(d => d.type === 'Other').length;
+
+      document.getElementById('stat-total').textContent = aggregateCount;
+      document.getElementById('stat-certs').textContent = certificatesCount;
+      document.getElementById('stat-records').textContent = studentRecordsCount;
+      document.getElementById('stat-other').textContent = otherFilesCount;
+    }
+
+    // INTERACTIVE CONTROLLER: Category switcher button view selection handler
+    function changeCategoryFilter(targetCategoryKey) {
+      currentActiveCategory = targetCategoryKey;
+      
+      // Strip selected active styles from all structural buttons
+      document.querySelectorAll('.cat-filter-btn').forEach(buttonElement => {
+        buttonElement.classList.remove('bg-white', 'text-slate-800', 'font-bold', 'shadow-xs', 'border', 'border-slate-200');
+        buttonElement.classList.add('text-slate-600', 'hover:text-slate-800', 'font-semibold');
+      });
+
+      // Target explicit button nodes to apply styling shifts
+      let calculatedElementId = 'filter-all';
+      if (targetCategoryKey === 'Student Record') calculatedElementId = 'filter-records';
+      if (targetCategoryKey === 'Certificates') calculatedElementId = 'filter-certs';
+
+      const matchedElementNode = document.getElementById(calculatedElementId);
+      matchedElementNode.classList.remove('text-slate-600', 'hover:text-slate-800', 'font-semibold');
+      matchedElementNode.classList.add('bg-white', 'text-slate-800', 'font-bold', 'shadow-xs');
+
+      renderDocumentsDOM();
+    }
+
+    // MAIN RENDER ENGINE: Loops records to print component tree data layouts
+    function renderDocumentsDOM() {
+      const domRenderingTarget = document.getElementById('documents-list-view-target');
+      const standardSearchText = document.getElementById('document-search-input').value.toLowerCase().trim();
+      
+      domRenderingTarget.innerHTML = '';
+
+      // Processing pipeline filter functions maps criteria matches
+      const targetedOutputList = globalDocumentsData.filter(documentRow => {
+        let fitsCategoryCriteria = false;
+        
+        if (currentActiveCategory === 'all') {
+          fitsCategoryCriteria = true;
+        } else if (currentActiveCategory === 'Student Record') {
+          fitsCategoryCriteria = (documentRow.category === 'Student Record' || documentRow.type === 'Report Card' || documentRow.type === 'ID Card');
+        } else {
+          fitsCategoryCriteria = (documentRow.type === currentActiveCategory);
+        }
+
+        const matchesSearchTermString = documentRow.title.toLowerCase().includes(standardSearchText) || 
+                                        documentRow.meta.toLowerCase().includes(standardSearchText);
+
+        return fitsCategoryCriteria && matchesSearchTermString;
+      });
+
+      // Handle blank array lookup parameters boundaries
+      if (targetedOutputList.length === 0) {
+        domRenderingTarget.innerHTML = `<div class="p-10 text-center text-slate-400 text-xs font-medium">No system records matched current directory filters.</div>`;
+        return;
+      }
+
+      // Loop elements array mapping layout item components blocks
+      targetedOutputList.forEach(fileRecord => {
+        const structuralRowComponent = `
+          <div class="p-4 hover:bg-slate-50/60 transition-colors flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4 min-w-0">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-base font-bold ${fileRecord.iconBg}">
+                ${fileRecord.icon}
+              </div>
+              <div class="min-w-0">
+                <h4 class="font-bold text-slate-800 text-sm truncate">${fileRecord.title}</h4>
+                <p class="text-[11px] text-slate-400 font-medium mt-0.5 tracking-wide">${fileRecord.meta}</p>
+              </div>
+            </div>
+            
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="text-[10px] font-bold px-3 py-1 rounded-full border ${fileRecord.badgeClass}">
+                ${fileRecord.type}
+              </span>
+              <button onclick="executeFilePayloadDownload(${fileRecord.id})" title="Download Asset Payload" class="p-2 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-xl transition-all text-xs font-semibold cursor-pointer">
+                📤
+              </button>
+              <button onclick="executeFileArrayRecordDeletion(${fileRecord.id})" title="Delete Record Node" class="p-2 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-xl transition-all text-xs font-semibold cursor-pointer">
+                🗑️
+              </button>
+            </div>
+          </div>
+        `;
+        domRenderingTarget.insertAdjacentHTML('beforeend', structuralRowComponent);
+      });
+    }
+
+    // FUNCTIONALITY: Native Document Simulated Download Pipeline Channel Handler
+    function executeFilePayloadDownload(targetRowId) {
+      const matchObject = globalDocumentsData.find(d => d.id === targetRowId);
+      if (!matchObject) return;
+
+      // Creates dummy download string blob packet configurations context elements 
+      const abstractContentString = `EduSmart System File Manifest Summary:\nTitle Name: ${matchObject.title}\nMetadata Indexing: ${matchObject.meta}`;
+      const virtualFileBlob = new Blob([abstractContentString], { type: 'text/plain' });
+      const temporaryLinkAnchor = document.createElement('a');
+      
+      temporaryLinkAnchor.href = URL.createObjectURL(virtualFileBlob);
+      temporaryLinkAnchor.download = `${matchObject.title.replace(/\s+/g, '_')}_system_file.txt`;
+      document.body.appendChild(temporaryLinkAnchor);
+      temporaryLinkAnchor.click();
+      document.body.removeChild(temporaryLinkAnchor);
+    }
+
+    // FUNCTIONALITY: Active Component Removal And Structural Updates Pipeline 
+    function executeFileArrayRecordDeletion(targetRowId) {
+      const matchIndexKey = globalDocumentsData.findIndex(d => d.id === targetRowId);
+      if (matchIndexKey === -1) return;
+
+      const userDecisionConfirmation = confirm(`Are you sure you want to permanently delete: "${globalDocumentsData[matchIndexKey].title}"?`);
+      if (userDecisionConfirmation) {
+        globalDocumentsData.splice(matchIndexKey, 1);
+        rebuildStatisticsCounters();
+        renderDocumentsDOM();
+      }
+    }
+
+    // FUNCTIONALITY: Automated Excel CSV Sheet Compilation Dispatch Engine
+    function exportToExcel() {
+      if (globalDocumentsData.length === 0) {
+        alert("The working system array is empty. Nothing to export.");
+        return;
+      }
+
+      // Structure data row columns matrix text configurations header elements string
+      let rawExcelCsvPayload = "Database ID,Document Title Name,Metadata Specifications,Category Type\n";
+      
+      globalDocumentsData.forEach(itemNode => {
+        rawExcelCsvPayload += `"${itemNode.id}","${itemNode.title}","${itemNode.meta.replace(/\./g, '-')}","${itemNode.type}"\n`;
+      });
+
+      // Dispatch simulated anchor element to fire background payload streaming
+      const rawPayloadBlob = new Blob([rawExcelCsvPayload], { type: 'text/csv;charset=utf-8;' });
+      const processAnchorLink = document.createElement('a');
+      
+      processAnchorLink.href = URL.createObjectURL(rawPayloadBlob);
+      processAnchorLink.download = `EduSmart_Documents_Catalog_Manifest_${new Date().toISOString().split('T')[0]}.csv`;
+      document.body.appendChild(processAnchorLink);
+      processAnchorLink.click();
+      document.body.removeChild(processAnchorLink);
+    }
+  </script>
+</body>
+</html>

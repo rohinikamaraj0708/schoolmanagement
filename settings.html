@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduSmart - Management Panel Settings</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    .ml-18 { margin-left: 4.5rem; }
+    @media (max-width: 1024px) {
+      .ml-6, .ml-12, .ml-18 { margin-left: 0 !important; }
+    }
+    
+    /* Toggle Switch Custom Styles */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 22px;
+    }
+    .switch input { 
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #E2E8F0;
+      transition: .3s;
+      border-radius: 9999px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .3s;
+      border-radius: 50%;
+    }
+    input:checked + .slider {
+      background-color: #3B44F6;
+    }
+    input:checked + .slider:before {
+      transform: translateX(22px);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased font-sans">
+
+  <div class="flex min-h-screen">
+    
+    <!-- GLOBAL LEFT SIDEBAR PANEL -->
+    <aside class="w-64 bg-[#3B44F6] text-white flex flex-col justify-between p-4 shrink-0 shadow-xl">
+      <div>
+        <div class="flex items-center gap-3 px-2 py-4 mb-6">
+          <div class="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center">
+            <span class="text-xl">🎓</span>
+          </div>
+          <span class="text-xl font-bold tracking-wide">EDUSMART</span>
+        </div>
+
+        <nav class="space-y-1">
+          <a href="index.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> Dashboard</a>
+          <a href="usermanagement.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> User Management</a>
+          <a href="academic.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> Academic</a>
+          <a href="atendence.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors">Attendance</a>
+          <a href="fees.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> Fees</a>
+          <a href="communication.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> Communication</a>
+          <a href="reports.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> Reports</a>
+          <a href="document.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> Documents</a>
+          <a href="settings.html" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/15 font-medium shadow-inner">Settings</a>
+          <a href="approvals.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> Approvals</a>
+        </nav>
+      </div>
+
+      <div class="pt-4 border-t border-white/10 space-y-3">
+        <div class="flex items-center gap-3 px-2">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=100" alt="Sarah Johnson" class="w-10 h-10 rounded-full object-cover border border-white/20" />
+          <div>
+            <h4 class="font-medium text-sm leading-none">Sarah Johnson</h4>
+            <span class="text-xs text-white/60">Teacher</span>
+          </div>
+        </div>
+        <button class="w-full flex items-center gap-3 px-4 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors text-left text-sm cursor-pointer">
+          <span>🚪</span> Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT ACTION CONTAINER STREAM -->
+    <div class="flex-1 flex flex-col min-w-0">
+      
+      <!-- MAIN NAVBAR HEADER -->
+      <header class="bg-white h-16 border-b border-slate-100 flex items-center justify-between px-8 shrink-0">
+        <div class="relative w-96">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+          <input type="text" placeholder="Search....../" class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#3B44F6]/20 transition-all" />
+        </div>
+        <div class="flex items-center gap-6">
+          <button class="relative text-slate-600 hover:text-slate-800 transition-colors cursor-pointer">
+            <span class="text-xl">🔔</span>
+            <span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full"></span>
+          </button>
+          <div class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=100" alt="Sarah Johnson" class="w-8 h-8 rounded-full object-cover" />
+            <div class="text-right">
+              <h4 class="font-medium text-xs text-slate-800 leading-none">Sarah Johnson</h4>
+              <span class="text-[10px] text-slate-400">Teacher</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- VIEW WORKSPACE INTERIOR CONTENT -->
+      <main class="flex-1 p-8 overflow-y-auto space-y-6">
+        
+        <!-- HEADER DESCRIPTION CAPTION BANNER -->
+        <div>
+          <h1 class="text-2xl font-bold text-slate-900">Settings</h1>
+          <p class="text-sm text-slate-500 mt-0.5">Configure school profile, permission and integration</p>
+        </div>
+
+        <!-- HORIZONTAL MAIN CONFIGURATION SUBTABS LIST BUTTONS BAR -->
+        <div class="flex flex-wrap items-center gap-2 bg-[#EBF3F5] p-1.5 rounded-2xl inline-flex border border-teal-100/40">
+          <button onclick="toggleSettingsTab('school-profile')" id="stab-school-profile" class="settings-tab-btn px-5 py-2.5 bg-white text-slate-800 font-bold shadow-xs rounded-xl text-xs flex items-center gap-2 cursor-pointer transition-all">
+            <span>🏫</span> School Profile
+          </button>
+          <button onclick="toggleSettingsTab('roles-permission')" id="stab-roles-permission" class="settings-tab-btn px-5 py-2.5 text-slate-600 hover:text-slate-800 font-semibold rounded-xl text-xs flex items-center gap-2 cursor-pointer transition-all">
+            <span>🛡️</span> Roles & permission
+          </button>
+          <button onclick="toggleSettingsTab('academic-year')" id="stab-academic-year" class="settings-tab-btn px-5 py-2.5 text-slate-600 hover:text-slate-800 font-semibold rounded-xl text-xs flex items-center gap-2 cursor-pointer transition-all">
+            <span>📅</span> Academic Year
+          </button>
+          <button onclick="toggleSettingsTab('integration')" id="stab-integration" class="settings-tab-btn px-5 py-2.5 text-slate-600 hover:text-slate-800 font-semibold rounded-xl text-xs flex items-center gap-2 cursor-pointer transition-all">
+            <span>🔌</span> Integration
+          </button>
+        </div>
+
+        <!-- SUBTAB SPACE CONTAINER BLOCKS -->
+        
+        <!-- SUBTAB 1: SCHOOL PROFILE SUBSECTION DISPLAY PANEL -->
+        <div id="settings-school-profile" class="settings-tab-container bg-white rounded-3xl p-8 border border-slate-100 shadow-xs max-w-4xl space-y-6">
+          <h2 class="text-lg font-bold text-slate-900">School Profile</h2>
+          
+          <!-- BRAND LOGO UPLOADER SUB-COMPONENT SYSTEM -->
+          <div class="flex items-center gap-4">
+            <div class="relative group">
+              <div class="w-16 h-16 rounded-full bg-slate-100 border-2 border-slate-200 flex items-center justify-center text-slate-400 text-xl overflow-hidden shadow-inner">
+                <img id="logo-preview-img" src="" class="w-full h-full object-cover hidden" alt="School Brand Logo Thumbnail" />
+                <span id="logo-placeholder-icon">👤</span>
+              </div>
+              <button onclick="triggerLogoUploadSelector()" title="Change logo" class="absolute -bottom-1 -right-1 w-6 h-6 bg-[#3B44F6] text-white rounded-full flex items-center justify-center text-xs shadow-md border border-white hover:bg-blue-700 transition-all cursor-pointer">
+                <span>↑</span>
+              </button>
+              <!-- Hidden Native Input Trigger -->
+              <input type="file" id="hidden-file-logo-input" accept="image/png, image/jpeg, image/jpg" class="hidden" onchange="processLocalLogoUpload(event)" />
+            </div>
+            
+            <div onclick="triggerLogoUploadSelector()" class="cursor-pointer space-y-0.5">
+              <div class="flex items-center gap-2 text-slate-800 font-bold text-sm hover:text-[#3B44F6] transition-colors">
+                <span>📤</span>
+                <h3>Upload Logo</h3>
+              </div>
+              <p class="text-xs text-slate-400 font-medium">PNG or JPG max 2MB</p>
+            </div>
+          </div>
+
+          <!-- COMPONENT PROFILE FIELDS FORM SCHEMATICS -->
+          <form id="school-profile-data-form" onsubmit="saveProfileChangesHandler(event)" class="space-y-5 pt-2">
+            
+            <div class="space-y-1.5">
+              <label for="input-school-name" class="block text-xs font-bold text-slate-700">School Name</label>
+              <input type="text" id="input-school-name" value="Lincoln Academy" placeholder="Enter formal institute name" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#3B44F6]/20 transition-all shadow-2xs" required />
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="input-school-email" class="block text-xs font-bold text-slate-700">Email</label>
+              <input type="email" id="input-school-email" value="hfdauiskf2@gmial.com" placeholder="principal@institution.edu" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#3B44F6]/20 transition-all shadow-2xs" required />
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="space-y-1.5">
+                <label for="input-school-phone" class="block text-xs font-bold text-slate-700">Phone</label>
+                <input type="text" id="input-school-phone" value="8493208402q" placeholder="Enter telephone link standard numbers" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#3B44F6]/20 transition-all shadow-2xs" required />
+              </div>
+              <div class="space-y-1.5">
+                <label for="input-school-web" class="block text-xs font-bold text-slate-700">Website</label>
+                <input type="text" id="input-school-web" value="WWW.lincoinacademy.edu" placeholder="www.schoolportal.org" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#3B44F6]/20 transition-all shadow-2xs" required />
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="input-school-address" class="block text-xs font-bold text-slate-700">Address</label>
+              <input type="text" id="input-school-address" value="123 Education Drive, Springfield, IL 62850" placeholder="Street layout city details state ZIP codes info" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#3B44F6]/20 transition-all shadow-2xs" required />
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="space-y-1.5">
+                <label class="block text-xs font-bold text-slate-700">Board / Affiliation</label>
+                <div class="relative">
+                  <select id="select-school-board" class="w-full appearance-none bg-white border border-slate-200 rounded-xl pl-9 pr-10 py-3 text-xs font-bold text-slate-700 focus:outline-none shadow-2xs cursor-pointer">
+                    <option value="CBSE">CBSE</option>
+                    <option value="ICSE">ICSE</option>
+                    <option value="State Board">State Board</option>
+                    <option value="IB International">IB International</option>
+                  </select>
+                  <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">⏳</span>
+                  <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-[10px] pointer-events-none">▼</span>
+                </div>
+              </div>
+              <div class="space-y-1.5">
+                <label for="input-school-est" class="block text-xs font-bold text-slate-700">Established Year</label>
+                <input type="number" id="input-school-est" value="1985" min="1700" max="2026" placeholder="YYYY" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#3B44F6]/20 transition-all shadow-2xs" required />
+              </div>
+            </div>
+
+            <!-- SUBMIT SAVING CTA ACTION BUTTON -->
+            <div class="pt-3">
+              <button type="submit" class="bg-[#3B44F6] hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-xl text-xs shadow-md transition-all cursor-pointer">
+                Save Changes
+              </button>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- SUBTAB 2: ROLES & PERMISSIONS WRAPPER BLOCK PANEL -->
+        <div id="settings-roles-permission" class="settings-tab-container bg-white rounded-2xl border border-slate-100 shadow-xs max-w-5xl overflow-hidden hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[700px]">
+              <thead>
+                <tr class="border-b border-slate-100 bg-white">
+                  <th class="px-6 py-5 text-[11px] font-extrabold tracking-wider text-slate-400 uppercase w-[30%]">Modules</th>
+                  <th class="px-6 py-5 text-[11px] font-extrabold tracking-wider text-slate-400 uppercase text-center w-[17.5%]">Admin</th>
+                  <th class="px-6 py-5 text-[11px] font-extrabold tracking-wider text-slate-400 uppercase text-center w-[17.5%]">Teacher</th>
+                  <th class="px-6 py-5 text-[11px] font-extrabold tracking-wider text-slate-400 uppercase text-center w-[17.5%]">Staff</th>
+                  <th class="px-6 py-5 text-[11px] font-extrabold tracking-wider text-slate-400 uppercase text-center w-[17.5%]">Parent</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100/70">
+                
+                <!-- Dashboard Row -->
+                <tr>
+                  <td class="px-6 py-4.5 flex items-center gap-3 font-semibold text-slate-700 text-sm">
+                    <div class="w-8 h-8 rounded-lg bg-blue-50 text-[#3B44F6] flex items-center justify-center text-sm">📊</div>
+                    Dashboard
+                  </td>
+                  <td class="px-6 py-4.5 text-center"><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td>
+                  <td class="px-6 py-4.5 text-center"><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td>
+                  <td class="px-6 py-4.5 text-center"><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td>
+                  <td class="px-6 py-4.5 text-center"><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td>
+                </tr>
+
+                <!-- User Management Row -->
+                <tr>
+                  <td class="px-6 py-4.5 flex items-center gap-3 font-semibold text-slate-700 text-sm">
+                    <div class="w-8 h-8 rounded-lg bg-blue-50 text-[#3B44F6] flex items-center justify-center text-sm">👥</div>
+                    User Management
+                  </td>
+                  <td class="px-6 py-4.5 text-center"><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td>
+                  <td class="px-6 py-4.5 text-center"><label class="switch"><input type="checkbox"><span class="slider"></span></label></td>
+                  <td class="px-6 py-4.5 text-center"><label class="switch"><input type="checkbox"><span class="slider"></span></label></td>
+                  <td class="px-6 py-4.5 text-center"><label class="switch"><input type="checkbox"><span class="slider"></span></label></td>
+                </tr>
+
+                <!-- Academic Row -->
+                <tr>
+                  <td class="px-6 py-4.5 flex items-center gap-3 font-semibold text-slate-700 text-sm">
+                    <div class="w-8 h-8 rounded-lg bg-blue-50 text-[#3B44F6] flex items-center justify-center text-sm">📖</div>
+                    Academic
+                  </td>
+                  <td class="px-6 py-4.5 text-center"><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td>
+                  <td class="px-6 py-4.5 text-center"><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td>
+                  <td class="px-6 py-4.5 text-center"><label class="switch"><input type="checkbox"><span class="slider"></span></label></td>
+                  <td class="px-6 py-4.5 text-center"><label class="switch"><input type="checkbox"><span class="slider"></span></label></td>
+                </tr>
+
+                <!-- Attendance Row -->
+                <tr>
+                  <td class="px-6 py-4.5 flex items-center gap-3 font-semibold text-slate-700 text-sm">
+                    <div class="w-8 h-8 rounded-lg bg-blue-50 text-[#3B44F6] flex items-center justify-center text-sm">📅</div>
+                    Attendance
+                  </td>
+                  <td class="px-6 py-4.5 text-center"><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td>
+                  <td class="px-6 py-4.5 text-center"><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td>
+                  <td class="px-6 py-4.5 text-center"><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td>
+                  <td class="px-6 py-4.5 text-center"><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td>
+                </tr>
+
+                <!-- Fees Row -->
+                <tr>
+                  <td class="px-6 py-4.5 flex items-center gap-3 font-semibold text-slate-700 text-sm">
+                    <div class="w-8 h-8 rounded-lg bg-blue-50 text-[#3B44F6] flex items-center justify-center text-sm">💵</div>
+                    Fees
+                  </td>
+                  <td class="px-6 py-4.5 text-center"><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td>
+                  <td class="px-6 py-4.5 text-center"><label class="switch"><input type="checkbox"><span class="slider"></span></label></td>
+                  <td class="px-6 py-4.5 text-center"><label class="switch"><input type="checkbox"><span class="slider"></span></label></td>
+                  <td class="px-6 py-4.5 text-center"><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td>
+                </tr>
+
+                <!-- Reports Row -->
+                <tr>
+                  <td class="px-6 py-4.5 flex items-center gap-3 font-semibold text-slate-700 text-sm">
+                    <div class="w-8 h-8 rounded-lg bg-blue-50 text-[#3B44F6] flex items-center justify-center text-sm">📈</div>
+                    Reports
+                  </td>
+                  <td class="px-6 py-4.5 text-center"><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td>
+                  <td class="px-6 py-4.5 text-center"><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td>
+                  <td class="px-6 py-4.5 text-center"><label class="switch"><input type="checkbox"><span class="slider"></span></label></td>
+                  <td class="px-6 py-4.5 text-center"><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td>
+                </tr>
+
+                <!-- Documents Row -->
+                <tr>
+                  <td class="px-6 py-4.5 flex items-center gap-3 font-semibold text-slate-700 text-sm">
+                    <div class="w-8 h-8 rounded-lg bg-blue-50 text-[#3B44F6] flex items-center justify-center text-sm">📁</div>
+                    Documents
+                  </td>
+                  <td class="px-6 py-4.5 text-center"><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td>
+                  <td class="px-6 py-4.5 text-center"><label class="switch"><input type="checkbox"><span class="slider"></span></label></td>
+                  <td class="px-6 py-4.5 text-center"><label class="switch"><input type="checkbox"><span class="slider"></span></label></td>
+                  <td class="px-6 py-4.5 text-center"><label class="switch"><input type="checkbox"><span class="slider"></span></label></td>
+                </tr>
+
+                <!-- Settings Row -->
+                <tr>
+                  <td class="px-6 py-4.5 flex items-center gap-3 font-semibold text-slate-700 text-sm">
+                    <div class="w-8 h-8 rounded-lg bg-blue-50 text-[#3B44F6] flex items-center justify-center text-sm">⚙️</div>
+                    Settings
+                  </td>
+                  <td class="px-6 py-4.5 text-center"><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></td>
+                  <td class="px-6 py-4.5 text-center"><label class="switch"><input type="checkbox"><span class="slider"></span></label></td>
+                  <td class="px-6 py-4.5 text-center"><label class="switch"><input type="checkbox"><span class="slider"></span></label></td>
+                  <td class="px-6 py-4.5 text-center"><label class="switch"><input type="checkbox"><span class="slider"></span></label></td>
+                </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SUBTAB 3: ACADEMIC YEAR SELECTION CONTROL LAYOUT PANEL -->
+        <div id="settings-academic-year" class="settings-tab-container max-w-5xl space-y-5 hidden">
+          <!-- Inner Navigation Header Banner Matrix -->
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-xl font-bold text-slate-900">Academic Years</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Manage school academic year calendar</p>
+            </div>
+            <button class="bg-[#3B44F6] hover:bg-blue-700 text-white text-xs font-bold px-5 py-2.5 rounded-xl flex items-center gap-2 shadow-sm cursor-pointer transition-all">
+              <span class="text-sm leading-none">+</span> Add Year
+            </button>
+          </div>
+
+          <!-- Calendar List Target Cards Pipeline -->
+          <div class="space-y-3.5">
+            <!-- Academic Term: 2025-2026 (Current) -->
+            <div class="bg-white border border-slate-200/60 rounded-2xl p-5 flex items-center justify-between shadow-xs hover:border-slate-300 transition-all">
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-xl bg-blue-50 text-[#3B44F6] flex items-center justify-center text-base">👥</div>
+                <div>
+                  <h3 class="font-bold text-slate-900 text-base leading-snug">2025-2026</h3>
+                  <p class="text-xs font-medium text-slate-500 tracking-wide mt-0.5">2025/08/01 - 2026/06/30</p>
+                </div>
+              </div>
+              <span class="bg-emerald-50 text-emerald-600 font-bold text-[11px] px-3.5 py-1.5 rounded-full tracking-wide">Current</span>
+            </div>
+
+            <!-- Academic Term: 2024-2025 (Past) -->
+            <div class="bg-white border border-slate-200/60 rounded-2xl p-5 flex items-center justify-between shadow-xs hover:border-slate-300 transition-all">
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-xl bg-blue-50 text-[#3B44F6] flex items-center justify-center text-base">👥</div>
+                <div>
+                  <h3 class="font-bold text-slate-900 text-base leading-snug">2024-2025</h3>
+                  <p class="text-xs font-medium text-slate-500 tracking-wide mt-0.5">2025/08/01 - 2026/06/30</p>
+                </div>
+              </div>
+              <span class="bg-slate-100 text-slate-500 font-bold text-[11px] px-4 py-1.5 rounded-full tracking-wide">Past</span>
+            </div>
+
+            <!-- Academic Term: 2023-2024 (Past) -->
+            <div class="bg-white border border-slate-200/60 rounded-2xl p-5 flex items-center justify-between shadow-xs hover:border-slate-300 transition-all">
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-xl bg-blue-50 text-[#3B44F6] flex items-center justify-center text-base">👥</div>
+                <div>
+                  <h3 class="font-bold text-slate-900 text-base leading-snug">2023-2024</h3>
+                  <p class="text-xs font-medium text-slate-500 tracking-wide mt-0.5">2025/08/01 - 2026/06/30</p>
+                </div>
+              </div>
+              <span class="bg-slate-100 text-slate-500 font-bold text-[11px] px-4 py-1.5 rounded-full tracking-wide">Past</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBTAB 4: THIRD PARTY EXTENSIONS INTEGRATIONS CONTEXT GRID -->
+        <div id="settings-integration" class="settings-tab-container max-w-6xl hidden">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <!-- Card 1: Stripe Integration Card -->
+            <div class="bg-white border border-slate-200/60 rounded-3xl p-6 space-y-5 shadow-xs">
+              <div class="flex items-start justify-between">
+                <div class="flex gap-4">
+                  <div class="w-11 h-11 bg-blue-50 text-[#3B44F6] rounded-xl flex items-center justify-center text-lg shadow-2xs shrink-0">
+                    💳
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-slate-950 text-base leading-tight">Stripe</h3>
+                    <p class="text-xs font-medium text-slate-400 mt-0.5">Accept online fee payments via cards</p>
+                  </div>
+                </div>
+                <label class="switch mt-1">
+                  <input type="checkbox" id="toggle-stripe" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+              
+              <div class="border-t border-slate-100/80 pt-4 space-y-4">
+                <div class="space-y-1.5">
+                  <label class="text-xs font-bold text-slate-800">Secret Key</label>
+                  <div class="relative">
+                    <input type="password" id="stripe-secret" value="sk_live_51NzCj7SInF..." class="w-full border border-slate-200 rounded-xl pl-4 pr-11 py-3 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#3B44F6]/20 transition-all">
+                    <button type="button" onclick="togglePasswordVisibility('stripe-secret')" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer text-sm"></button>
+                  </div>
+                </div>
+                <div class="space-y-1.5">
+                  <label class="text-xs font-bold text-slate-800">WebHook Secret</label>
+                  <div class="relative">
+                    <input type="password" id="stripe-webhook" value="whsec_8b9f12d4e5..." class="w-full border border-slate-200 rounded-xl pl-4 pr-11 py-3 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#3B44F6]/20 transition-all">
+                    <button type="button" onclick="togglePasswordVisibility('stripe-webhook')" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer text-sm"></button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-1">
+                <button type="button" onclick="saveIntegrationHandler('Stripe')" class="bg-[#3B44F6] hover:bg-blue-700 text-white font-semibold px-5 py-2.5 rounded-xl text-xs shadow-md transition-all flex items-center gap-1.5 cursor-pointer">
+                  <span>✓</span> Save
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 2: Razorpay Integration Card -->
+            <div class="bg-white border border-slate-200/60 rounded-3xl p-6 space-y-5 shadow-xs">
+              <div class="flex items-start justify-between">
+                <div class="flex gap-4">
+                  <div class="w-11 h-11 bg-blue-50 text-[#3B44F6] rounded-xl flex items-center justify-center text-lg shadow-2xs shrink-0">
+                    💳
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-slate-950 text-base leading-tight">Razorpay</h3>
+                    <p class="text-xs font-medium text-slate-400 mt-0.5">Indian payment gateway for fees collect</p>
+                  </div>
+                </div>
+                <label class="switch mt-1">
+                  <input type="checkbox" id="toggle-razorpay" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="border-t border-slate-100/80 pt-4 space-y-4">
+                <div class="space-y-1.5">
+                  <label class="text-xs font-bold text-slate-800">Key ID</label>
+                  <div class="relative">
+                    <input type="text" id="razorpay-key" value="rzp_live_abcd1234efgh" class="w-full border border-slate-200 rounded-xl pl-4 pr-11 py-3 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#3B44F6]/20 transition-all">
+                    <button type="button" onclick="togglePasswordVisibility('razorpay-key')" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer text-sm"></button>
+                  </div>
+                </div>
+                <div class="space-y-1.5">
+                  <label class="text-xs font-bold text-slate-800">Key Secret</label>
+                  <div class="relative">
+                    <input type="password" id="razorpay-secret" value="rzp_secret_9876543210" class="w-full border border-slate-200 rounded-xl pl-4 pr-11 py-3 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#3B44F6]/20 transition-all">
+                    <button type="button" onclick="togglePasswordVisibility('razorpay-secret')" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer text-sm"></button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-1">
+                <button type="button" onclick="saveIntegrationHandler('Razorpay')" class="bg-[#3B44F6] hover:bg-blue-700 text-white font-semibold px-5 py-2.5 rounded-xl text-xs shadow-md transition-all flex items-center gap-1.5 cursor-pointer">
+                  <span>✓</span> Save
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE CORE RUNTIME CODE EXECUTIONS ENGINE -->
+  <script>
+    // NAVIGATION SWITCHER CONTROLLER: Manages settings panel tabs visibility layout arrays
+    function toggleSettingsTab(targetTabIdKey) {
+      // 1. Remove active highlighting attributes from all layout tab headers
+      document.querySelectorAll('.settings-tab-btn').forEach(tabBtn => {
+        tabBtn.classList.remove('bg-white', 'text-slate-800', 'font-bold', 'shadow-xs', 'border', 'border-slate-200');
+        tabBtn.classList.add('text-slate-600', 'hover:text-slate-800', 'font-semibold');
+      });
+
+      // 2. Add structural highlight properties to the current designated node
+      const focusedTabElementNode = document.getElementById(`stab-${targetTabIdKey}`);
+      if (focusedTabElementNode) {
+        focusedTabElementNode.classList.remove('text-slate-600', 'hover:text-slate-800', 'font-semibold');
+        focusedTabElementNode.classList.add('bg-white', 'text-slate-800', 'font-bold', 'shadow-xs');
+      }
+
+      // 3. Hide all tab viewports block segments and activate target node viewport
+      document.querySelectorAll('.settings-tab-container').forEach(panelBlock => {
+        panelBlock.classList.add('hidden');
+      });
+      
+      const targetedPanelContainerNode = document.getElementById(`settings-${targetTabIdKey}`);
+      if (targetedPanelContainerNode) {
+        targetedPanelContainerNode.classList.remove('hidden');
+      }
+    }
+
+    // INTERACTIVE BRANDING LOGO COMPONENT OPERATIONS PIPELINE:
+    function triggerLogoUploadSelector() {
+      document.getElementById('hidden-file-logo-input').click();
+    }
+
+    function processLocalLogoUpload(event) {
+      const selectionSourceList = event.target.files;
+      if (selectionSourceList.length === 0) return;
+
+      const targetingTargetFileObj = selectionSourceList[0];
+      
+      // File criteria evaluations constraints checking parameters
+      if (targetingTargetFileObj.size > 2 * 1024 * 1024) {
+        alert("Upload Cancelled: Image size exceeds specified 2MB boundary limit restriction.");
+        event.target.value = ''; // Flush pointer field
+        return;
+      }
+
+      // Read target image binary block payload to build browser local source data URI link strings
+      const localImageFileReader = new FileReader();
+      localImageFileReader.onload = function(readerEventResult) {
+        const generatedDataUrlString = readerEventResult.target.result;
+        
+        // Push image data paths string value parameter directly into DOM image component tag
+        const imageElementPointer = document.getElementById('logo-preview-img');
+        const iconPlaceholderPointer = document.getElementById('logo-placeholder-icon');
+
+        imageElementPointer.src = generatedDataUrlString;
+        imageElementPointer.classList.remove('hidden');
+        iconPlaceholderPointer.classList.add('hidden');
+      };
+      
+      localImageFileReader.readAsDataURL(targetingTargetFileObj);
+    }
+
+    // VALIDATION SUBMISSION FORM INTERACTIVE HANDLER:
+    function saveProfileChangesHandler(formSubmitEvent) {
+      formSubmitEvent.preventDefault(); // Stop native postbacks events cycles routing
+
+      // Collect field objects variables parameter inputs indicators
+      const academyName = document.getElementById('input-school-name').value.trim();
+      const academyEmail = document.getElementById('input-school-email').value.trim();
+      const academyPhone = document.getElementById('input-school-phone').value.trim();
+      const academyWeb = document.getElementById('input-school-web').value.trim();
+      const academyAddress = document.getElementById('input-school-address').value.trim();
+      const affiliationBoard = document.getElementById('select-school-board').value;
+      const establishmentYear = document.getElementById('input-school-est').value;
+
+      // Log structural array dataset verification checks mock execution outputs alerts status toast
+      alert(
+        `🎉 Configuration Saved Successfully!\n\n` +
+        `• School Name: ${academyName}\n` +
+        `• Contact Email: ${academyEmail}\n` +
+        `• Telephone: ${academyPhone}\n` +
+        `• Website: ${academyWeb}\n` +
+        `• Location Address: ${academyAddress}\n` +
+        `• Education Board: ${affiliationBoard}\n` +
+        `• Foundation Year: ${establishmentYear}`
+      );
+    }
+
+    // TOGGLE PASSWORD VISIBILITY HANDLER
+    function togglePasswordVisibility(fieldId) {
+      const inputNode = document.getElementById(fieldId);
+      if (inputNode.type === "password") {
+        inputNode.type = "text";
+      } else {
+        inputNode.type = "password";
+      }
+    }
+
+    // SAVE GATEWAY INTEGRATION SEPARATE HANDLER
+    function saveIntegrationHandler(gatewayName) {
+      const isEnabled = gatewayName === 'Stripe' 
+        ? document.getElementById('toggle-stripe').checked 
+        : document.getElementById('toggle-razorpay').checked;
+
+      alert(`🚀 ${gatewayName} Settings Integration Saved Successfully!\nStatus: ${isEnabled ? 'Active' : 'Disabled'}`);
+    }
+  </script>
+</body>
+</html>

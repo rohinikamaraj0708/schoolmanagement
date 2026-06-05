@@ -1,0 +1,419 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Arial, sans-serif; /* Modern dashboard look */
+}
+
+body {
+  background: #f0f7f7; /* Reference screenshot tint matching background */
+}
+
+/* Base structural layout for Side-by-Side look */
+.container {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* =================================*********
+   Sidebar (Left Sticky Strip)
+   ========================================= */
+.sidebar {
+  width: 260px;
+  background: #2b43cc; /* Matches original dashboard blue color */
+  color: white;
+  padding: 24px 20px;
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  flex-shrink: 0;
+}
+
+.sidebar h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  padding-left: 10px;
+  color: white; /* Ensures your logo text is white */
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Remove padding from li so the <a> tag can fill the whole space */
+.sidebar ul li {
+  margin: 6px 0;
+  border-radius: 12px;
+  transition: background 0.2s ease;
+}
+
+/* Style the anchor tags inside the list items */
+.sidebar ul li a {
+  display: block; /* Makes the entire button area clickable */
+  padding: 14px 16px; /* Moved padding here for better click coverage */
+  color: rgba(255, 255, 255, 0.8); /* Slight opacity for inactive links */
+  text-decoration: none; /* Removes the underline */
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+/* Apply active and hover states to the list item container */
+.sidebar ul li.active,
+.sidebar ul li:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Make text bright white on hover/active states */
+.sidebar ul li.active a,
+.sidebar ul li:hover a {
+  color: #ffffff;
+}
+/* ==========================================
+   Main Space Window (Right Content Area)
+   ========================================= */
+.main {
+  flex: 1;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px; /* Perfectly gaps every vertical row segment */
+  overflow-y: auto;
+}
+
+/* Topbar setup */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topbar input {
+  width: 320px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: white;
+  outline: none;
+}
+
+.profile span {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* Header Action Section */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h1 {
+  font-size: 1.8rem;
+  color: #1e293b;
+  font-weight: 700;
+}
+
+.header button {
+  padding: 10px 18px;
+  border: 1px solid #cbd5e1;
+  background: white;
+  color: #334155;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.header button.primary {
+  background: #2b43cc;
+  color: white;
+  border: none;
+  margin-left: 10px;
+}
+
+/* Stats Counter Mini-Cards Grid */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 24px 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+  text-align: left;
+  border: 1px solid #f1f5f9;
+}
+
+.card h3 {
+  font-size: 1.6rem;
+  color: #1e293b;
+  margin: 8px 0 4px 0;
+}
+
+.card p {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+/* Charts Containers */
+.charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.chart-box {
+  background: white;
+  padding: 24px;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+  height: 320px;
+  border: 1px solid #f1f5f9;
+}
+
+.chart-box h3 {
+  font-size: 1.1rem;
+  color: #1e293b;
+  margin-bottom: 16px;
+}
+
+/* ==========================================================================
+   ✨ THE THREE BOTTOM BOXES (Recent Activity, Alerts, Approvals Row)
+   ========================================================================== */
+.bottom-section {
+  display: flex;
+  gap: 24px;
+  width: 100%;
+}
+
+.bottom-card {
+  background: #ffffff;
+  flex: 1; /* Automatically splits the width across 3 blocks equally */
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bottom-card h2 {
+  font-size: 1.25rem;
+  color: #1e293b;
+  font-weight: 700;
+}
+
+.bottom-card .sub-text {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin-top: -12px;
+  margin-bottom: 6px;
+}
+
+/* --- 1. Recent Activity Block Layout --- */
+.activity-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.activity-item h4 {
+  font-size: 0.95rem;
+  color: #1e293b;
+  font-weight: 600;
+}
+
+.activity-item p {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+/* --- 2. Alert Notification Cards --- */
+.alert-box {
+  padding: 16px;
+  border-radius: 16px;
+  background-color: #f0fdf4; /* Light clean dynamic backdrop tint */
+  border: 1px solid #dcfce7;
+}
+
+.alert-box h4 {
+  font-size: 0.95rem;
+  color: #14532d;
+  font-weight: 600;
+}
+
+.alert-box p {
+  font-size: 0.8rem;
+  color: #166534;
+  margin-top: 2px;
+}
+
+/* Dynamic Overdue Accent Swap */
+.alert-box.warning {
+  background-color: #fffbeb;
+  border-color: #fef3c7;
+}
+
+.alert-box.warning h4 { color: #78350f; }
+.alert-box.warning p { color: #92400e; }
+
+/* --- 3. Action Workflow Pending Requests --- */
+.approval-box {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.approval-box h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.approval-box p {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin-bottom: 12px;
+}
+
+/* Buttons Component Framework */
+.btn-group {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-group button {
+  flex: 1;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.2s;
+}
+
+.btn-group button:hover {
+  opacity: 0.9;
+}
+
+.btn-group button.approve {
+  background: #059669; /* Screenshot Emerald Green */
+  color: white;
+}
+
+.btn-group button.reject {
+  background: white;
+  color: #ef4444; /* Coral Crimson Red text layout */
+  border: 1px solid #fee2e2;
+}
+
+/* Responsive Adaptive Fluid breaks */
+@media (max-width: 1100px) {
+  .bottom-section {
+    flex-direction: column;
+  }
+  .charts {
+    grid-template-columns: 1fr;
+  }
+}
+/* ... unga old dashboard css rules ... */
+
+@media (max-width: 1150px) {
+  .bottom-section {
+    flex-direction: column;
+  }
+}
+
+/* ⬇️ 2. INGA FILE ODA END-LA NEW MODAL STYLES-AI APPEND PANNUNGA ⬇️ */
+.modal {
+  display: none; 
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(15, 23, 42, 0.4); 
+  backdrop-filter: blur(4px); 
+  align-items: center;
+  justify-content: center;
+}
+.modal.open {
+  display: flex;
+}
+.modal-content {
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  animation: slideDown 0.3s ease-out;
+}
+@keyframes slideDown {
+  from { transform: translateY(-30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.modal-header h2 {
+  font-size: 1.3rem;
+  color: #1e293b;
+}
+.close-btn {
+  font-size: 1.8rem;
+  color: #94a3b8;
+  cursor: pointer;
+}
+.close-btn:hover { color: #ef4444; }
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.form-group label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #475569;
+}
+.form-group input {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  outline: none;
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+.modal-actions button {
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+.btn-cancel { background: #f1f5f9; color: #64748b; }
+.btn-submit { background: #2b43cc; color: white; }

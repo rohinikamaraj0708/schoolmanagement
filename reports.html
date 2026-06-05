@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduSmart - Report & Analysis Dashboard</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- Chart.js CDN for Analytics Data Visualization Charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    /* Custom CSS Slide-in Animation Mechanics */
+    @keyframes slideInRight {
+      0% {
+        opacity: 0;
+        transform: translateX(40px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    .animate-slide-right {
+      animation: slideInRight 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased font-sans">
+
+  <div class="flex min-h-screen">
+    
+    <!-- GLOBAL LEFT SIDEBAR PANEL -->
+    <aside class="w-64 bg-[#3B44F6] text-white flex flex-col justify-between p-4 shrink-0 shadow-xl">
+      <div>
+        <div class="flex items-center gap-3 px-2 py-4 mb-6">
+          <div class="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center">
+            <span class="text-xl">🎓</span>
+          </div>
+          <span class="text-xl font-bold tracking-wide">EDUSMART</span>
+        </div>
+
+        <nav class="space-y-1">
+          <a href="index.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> Dashboard</a>
+          <a href="usermanagement.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> User Management</a>
+          <a href="academic.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors">Academic</a>
+          <a href="atendence.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> Attendance</a>
+          <a href="fees.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> Fees</a>
+          <a href="communication.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> Communication</a>
+          <a href="reports.html" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/15 font-medium shadow-inner"> Reports</a>
+          <a href="document.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> Documents</a>
+          <a href="settings.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> Settings</a>
+          <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"> Approvals</a>
+        </nav>
+      </div>
+
+      <div class="pt-4 border-t border-white/10 space-y-3">
+        <div class="flex items-center gap-3 px-2">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=100" alt="Sarah Johnson" class="w-10 h-10 rounded-full object-cover border border-white/20" />
+          <div>
+            <h4 class="font-medium text-sm leading-none">Sarah Johnson</h4>
+            <span class="text-xs text-white/60">Teacher</span>
+          </div>
+        </div>
+        <button class="w-full flex items-center gap-3 px-4 py-2 rounded-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors text-left text-sm cursor-pointer">
+          <span>🚪</span> Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT ACTION CONTAINER STREAM -->
+    <div class="flex-1 flex flex-col min-w-0">
+      
+      <!-- MAIN NAVBAR HEADER -->
+      <header class="bg-white h-16 border-b border-slate-100 flex items-center justify-between px-8 shrink-0">
+        <div class="relative w-96">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+          <input type="text" placeholder="Search....../" class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#3B44F6]/20 transition-all" />
+        </div>
+        <div class="flex items-center gap-6">
+          <button class="relative text-slate-600 hover:text-slate-800 transition-colors cursor-pointer">
+            <span class="text-xl">🔔</span>
+            <span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full"></span>
+          </button>
+          <div class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=100" alt="Sarah Johnson" class="w-8 h-8 rounded-full object-cover" />
+            <div class="text-right">
+              <h4 class="font-medium text-xs text-slate-800 leading-none">Sarah Johnson</h4>
+              <span class="text-[10px] text-slate-400">Teacher</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- VIEW WORKSPACE INTERIOR CONTENT -->
+      <main class="flex-1 p-8 overflow-y-auto space-y-6">
+        
+        <!-- HEADER TOP BANNER WITH ACTION UTILITY BUTTON -->
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-2xl font-bold text-slate-900">Report & Analysis</h1>
+            <p class="text-sm text-slate-500 mt-0.5">Comprehensive school performance insights and export tools</p>
+          </div>
+          <button onclick="exportToExcelAlert()" class="bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold px-4 py-2.5 rounded-xl border border-slate-200 shadow-xs flex items-center gap-2 cursor-pointer transition-all">
+            <span>📤</span> Export Excel
+          </button>
+        </div>
+
+        <!-- SUBTAB HORIZONTAL SELECTION ENGINE -->
+        <div class="flex flex-wrap items-center gap-2 bg-[#EBF3F5] p-1.5 rounded-2xl inline-flex border border-teal-100/40">
+          <button onclick="toggleReportTab('academic')" id="rtab-academic" class="report-tab-btn px-5 py-2.5 bg-white text-slate-800 font-bold shadow-xs rounded-xl text-xs flex items-center gap-2 cursor-pointer transition-all">
+            <span>📖</span> Academic Reports
+          </button>
+          <button onclick="toggleReportTab('financial')" id="rtab-financial" class="report-tab-btn px-5 py-2.5 text-slate-600 hover:text-slate-800 font-semibold rounded-xl text-xs flex items-center gap-2 cursor-pointer transition-all">
+            <span>💵</span> Financial Reports
+          </button>
+          <button onclick="toggleReportTab('attendance')" id="rtab-attendance" class="report-tab-btn px-5 py-2.5 text-slate-600 hover:text-slate-800 font-semibold rounded-xl text-xs flex items-center gap-2 cursor-pointer transition-all">
+            <span>👥</span> Attendance Analysis
+          </button>
+        </div>
+
+        <!-- ACADEMIC REPORT VIEWPORT BLOCK SECTION -->
+        <div id="report-academic-container" class="report-panel-view space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white border-l-4 border-blue-600 rounded-2xl p-5 flex items-center gap-4 shadow-2xs">
+              <div class="w-10 h-10 bg-blue-50 text-[#3B44F6] rounded-xl flex items-center justify-center text-lg shrink-0">📅</div>
+              <div>
+                <h3 class="text-2xl font-bold text-slate-900 leading-none">81.2%</h3>
+                <p class="text-xs font-semibold text-slate-400 mt-1">Overall Average</p>
+                <span class="text-[10px] text-emerald-600 font-medium block mt-0.5">2.3% increased vs last term</span>
+              </div>
+            </div>
+            <div class="bg-white border-l-4 border-blue-600 rounded-2xl p-5 flex items-center gap-4 shadow-2xs">
+              <div class="w-10 h-10 bg-blue-50 text-[#3B44F6] rounded-xl flex items-center justify-center text-lg shrink-0">📅</div>
+              <div>
+                <h3 class="text-2xl font-bold text-slate-900 leading-none">92.6%</h3>
+                <p class="text-xs font-semibold text-slate-400 mt-1">Pass Rate</p>
+                <span class="text-[10px] text-emerald-600 font-medium block mt-0.5">1.8% increased vs last term</span>
+              </div>
+            </div>
+            <div class="bg-white border-l-4 border-blue-600 rounded-2xl p-5 flex items-center gap-4 shadow-2xs">
+              <div class="w-10 h-10 bg-blue-50 text-[#3B44F6] rounded-xl flex items-center justify-center text-lg shrink-0">📅</div>
+              <div>
+                <h3 class="text-2xl font-bold text-slate-900 leading-none">Olivia W.</h3>
+                <p class="text-xs font-semibold text-slate-400 mt-1">Top Score</p>
+                <span class="text-[10px] text-slate-500 font-medium block mt-0.5">Avg 96.4%</span>
+              </div>
+            </div>
+            <div class="bg-white border-l-4 border-blue-600 rounded-2xl p-5 flex items-center gap-4 shadow-2xs">
+              <div class="w-10 h-10 bg-blue-50 text-[#3B44F6] rounded-xl flex items-center justify-center text-lg shrink-0">📅</div>
+              <div>
+                <h3 class="text-2xl font-bold text-slate-900 leading-none">14</h3>
+                <p class="text-xs font-semibold text-slate-400 mt-1">Risk students</p>
+                <span class="text-[10px] text-red-500 font-medium block mt-0.5">Below 60% avg</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white border border-slate-200/60 rounded-3xl p-6 shadow-xs flex flex-col justify-between min-h-[380px]">
+              <h2 class="text-lg font-bold text-slate-900 tracking-tight">Subject Wise Average performance</h2>
+              <div class="relative w-full h-64 mt-4"><canvas id="subjectPerformanceBarChart"></canvas></div>
+            </div>
+            <div class="bg-white border border-slate-200/60 rounded-3xl p-6 shadow-xs flex flex-col justify-between min-h-[380px]">
+              <h2 class="text-lg font-bold text-slate-900 tracking-tight">Pass/Fail rate by grade</h2>
+              <div class="relative w-full h-64 mt-4"><canvas id="passFailStackedBarChart"></canvas></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FINANCIAL REPORT VIEWPORT BLOCK SECTION -->
+        <div id="report-financial-container" class="report-panel-view space-y-6 hidden">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white border-l-6 border-[#00A389] rounded-2xl p-6 flex items-center gap-5 shadow-sm">
+              <div class="w-12 h-12 bg-teal-50 text-[#00A389] rounded-xl flex items-center justify-center text-xl font-bold shrink-0">$</div>
+              <div>
+                <h3 class="text-3xl font-bold text-slate-900 leading-none">$525k</h3>
+                <p class="text-sm font-semibold text-slate-500 mt-1.5">Total Collected</p>
+                <span class="text-xs text-slate-400 font-normal block mt-0.5">8.2% vs last year</span>
+              </div>
+            </div>
+            <div class="bg-white border-l-6 border-[#C49A00] rounded-2xl p-6 flex items-center gap-5 shadow-sm">
+              <div class="w-12 h-12 bg-amber-50 text-[#C49A00] rounded-xl flex items-center justify-center text-xl font-bold shrink-0">⚠️</div>
+              <div>
+                <h3 class="text-3xl font-bold text-slate-900 leading-none">$48k</h3>
+                <p class="text-sm font-semibold text-slate-500 mt-1.5">Pending dues</p>
+                <span class="text-xs text-slate-400 font-normal block mt-0.5">24 students</span>
+              </div>
+            </div>
+            <div class="bg-white border-l-6 border-[#E11D48] rounded-2xl p-6 flex items-center gap-5 shadow-sm">
+              <div class="w-12 h-12 bg-rose-50 text-[#E11D48] rounded-xl flex items-center justify-center text-xl font-bold shrink-0">📉</div>
+              <div>
+                <h3 class="text-3xl font-bold text-slate-900 leading-none">$25k</h3>
+                <p class="text-sm font-semibold text-slate-500 mt-1.5">Overdue Amounts</p>
+                <span class="text-xs text-slate-400 font-normal block mt-0.5">12 Overdue</span>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="bg-white border border-slate-200/60 rounded-3xl p-6 shadow-sm lg:col-span-2 flex flex-col justify-between min-h-[420px]">
+              <h2 class="text-xl font-bold text-slate-900 tracking-tight">Monthly collection Fee 2026</h2>
+              <div class="relative w-full h-72 mt-4"><canvas id="monthlyCollectionBarChart"></canvas></div>
+            </div>
+            <div class="bg-white border border-slate-200/60 rounded-3xl p-6 shadow-sm flex flex-col justify-between min-h-[420px]">
+              <h2 class="text-xl font-bold text-slate-900 tracking-tight">Fee by Category</h2>
+              <div class="relative w-full h-64 flex items-center justify-center mt-4"><canvas id="feeCategoryPieChart"></canvas></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ATTENDANCE SUBTAB LAYOUT FRAME (SCREENSHOT 2026-06-05 174132.PNG & 174143.PNG AS PER EXACT REPLICA) -->
+        <div id="report-attendance-container" class="report-panel-view space-y-6 hidden">
+          
+          <!-- FOUR ATTENDANCE STATUS KPI METRIC CARDS ROW -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            
+            <!-- Overall Attendance -->
+            <div class="bg-white border-l-4 border-blue-600 rounded-2xl p-5 flex items-center gap-4 shadow-2xs">
+              <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-lg shrink-0">👥</div>
+              <div>
+                <h3 class="text-2xl font-bold text-slate-900 leading-none">91.2%</h3>
+                <p class="text-xs font-semibold text-slate-400 mt-1">Overall Attendance</p>
+                <span class="text-[10px] text-slate-400 font-medium block mt-0.5">1.5% vs last month</span>
+              </div>
+            </div>
+
+            <!-- Present Rate -->
+            <div class="bg-white border-l-4 border-blue-600 rounded-2xl p-5 flex items-center gap-4 shadow-2xs">
+              <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-lg shrink-0">✅</div>
+              <div>
+                <h3 class="text-2xl font-bold text-slate-900 leading-none">75%</h3>
+                <p class="text-xs font-semibold text-slate-400 mt-1">Present Rate</p>
+                <span class="text-[10px] text-slate-400 font-medium block mt-0.5">Avg across all classes</span>
+              </div>
+            </div>
+
+            <!-- Absent Rate -->
+            <div class="bg-white border-l-4 border-blue-600 rounded-2xl p-5 flex items-center gap-4 shadow-2xs">
+              <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-lg shrink-0">⚠️</div>
+              <div>
+                <h3 class="text-2xl font-bold text-slate-900 leading-none">12%</h3>
+                <p class="text-xs font-semibold text-slate-400 mt-1">Absent Rate</p>
+                <span class="text-[10px] text-slate-400 font-medium block mt-0.5">0.8% vs last month</span>
+              </div>
+            </div>
+
+            <!-- Late Arrivals -->
+            <div class="bg-white border-l-4 border-blue-600 rounded-2xl p-5 flex items-center gap-4 shadow-2xs">
+              <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-lg shrink-0">📉</div>
+              <div>
+                <h3 class="text-2xl font-bold text-slate-900 leading-none">8%</h3>
+                <p class="text-xs font-semibold text-slate-400 mt-1">Late Arrivals</p>
+                <span class="text-[10px] text-slate-400 font-medium block mt-0.5">Flagged this term</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- FIRST ROW CHARTS: LINE & DONUT GRID -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Monthly Attendance Students vs Staff Line Chart -->
+            <div class="bg-white border border-slate-200/60 rounded-3xl p-6 shadow-sm lg:col-span-2 flex flex-col justify-between min-h-[380px]">
+              <h2 class="text-xl font-bold text-slate-900 tracking-tight">Monthly Attendance Students vs Staff</h2>
+              <div class="relative w-full h-64 mt-4">
+                <canvas id="monthlyAttendanceLineChart"></canvas>
+              </div>
+            </div>
+            <!-- Attendance Breakdown Donut Chart -->
+            <div class="bg-white border border-slate-200/60 rounded-3xl p-6 shadow-sm flex flex-col justify-between min-h-[380px]">
+              <h2 class="text-xl font-bold text-slate-900 tracking-tight">Attendance breakdown</h2>
+              <div class="relative w-full h-64 flex items-center justify-center mt-4">
+                <canvas id="attendanceBreakdownDonutChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECOND ROW CHARTS (SCREENSHOT 2026-06-05 174143.PNG): BAR BY CLASS & WEEKLY DISTRIBUTION -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Attendance Rate by Class (3D Styled Custom Bar) -->
+            <div class="bg-white border border-slate-200/60 rounded-3xl p-6 shadow-sm flex flex-col justify-between min-h-[380px] relative">
+              <h2 class="text-xl font-bold text-slate-900 tracking-tight">Attendance Rate by class</h2>
+              <div class="relative w-full h-64 mt-4">
+                <canvas id="attendanceRateByClassChart"></canvas>
+              </div>
+              <!-- Simulated Pagination controls found in screenshot bottom center -->
+              <div class="absolute bottom-4 right-6 flex items-center gap-1.5">
+                <button class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-xs text-slate-500 cursor-pointer">◀</button>
+                <button class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-xs text-slate-500 cursor-pointer">▶</button>
+              </div>
+            </div>
+            <!-- Weekly Attendance Distribution Area/Cone Chart -->
+            <div class="bg-white border border-slate-200/60 rounded-3xl p-6 shadow-sm flex flex-col justify-between min-h-[380px]">
+              <h2 class="text-xl font-bold text-slate-900 tracking-tight">Weekly Attendance distribution</h2>
+              <div class="relative w-full h-64 mt-4">
+                <canvas id="weeklyAttendanceDistributionChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // GLOBAL ARCHITECTURE CHARTS POINTERS STORAGE
+    let financialChartsLoaded = false;
+    let attendanceChartsLoaded = false;
+
+    let monthlyChartInstance = null;
+    let pieChartInstance = null;
+    
+    let attnLineInstance = null;
+    let attnDonutInstance = null;
+    let attnClassInstance = null;
+    let attnWeeklyInstance = null;
+
+    // TAB ACTION CONTROLLER SWITCH WITH SYNCHRONIZED SLIDE-IN ENGINE
+    function toggleReportTab(targetTabIdKey) {
+      document.querySelectorAll('.report-tab-btn').forEach(btnNode => {
+        btnNode.classList.remove('bg-white', 'text-slate-800', 'font-bold', 'shadow-xs');
+        btnNode.classList.add('text-slate-600', 'hover:text-slate-800', 'font-semibold');
+      });
+
+      const targetHeaderNode = document.getElementById(`rtab-${targetTabIdKey}`);
+      if (targetHeaderNode) {
+        targetHeaderNode.classList.remove('text-slate-600', 'hover:text-slate-800', 'font-semibold');
+        targetHeaderNode.classList.add('bg-white', 'text-slate-800', 'font-bold', 'shadow-xs');
+      }
+
+      document.querySelectorAll('.report-panel-view').forEach(panelBlock => {
+        panelBlock.classList.add('hidden');
+        panelBlock.classList.remove('animate-slide-right');
+      });
+
+      const targetViewportContainer = document.getElementById(`report-${targetTabIdKey}-container`);
+      if (targetViewportContainer) {
+        targetViewportContainer.classList.remove('hidden');
+        
+        // Dynamic Slide animation triggers flawlessly for requested dynamic views
+        if(targetTabIdKey === 'financial' || targetTabIdKey === 'attendance') {
+          targetViewportContainer.classList.add('animate-slide-right');
+        }
+
+        if(targetTabIdKey === 'financial') {
+          renderFinancialCharts();
+        } else if(targetTabIdKey === 'attendance') {
+          renderAttendanceCharts();
+        }
+      }
+    }
+
+    function exportToExcelAlert() {
+      alert("📥 Exporting spreadsheet to Microsoft Excel format...");
+    }
+
+    // --- ACADEMIC INITIALIZER SETUP ---
+    const ctxBarSubject = document.getElementById('subjectPerformanceBarChart').getContext('2d');
+    new Chart(ctxBarSubject, {
+      type: 'bar',
+      data: {
+        labels: ['English', 'Maths', 'Physics', 'Chemistry', 'Biology', 'History'],
+        datasets: [{ data: [75, 68, 60, 85, 90, 78], backgroundColor: '#8E86FF', borderRadius: 14, barThickness: 28 }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+    });
+
+    const ctxStackedGrade = document.getElementById('passFailStackedBarChart').getContext('2d');
+    new Chart(ctxStackedGrade, {
+      type: 'bar',
+      data: {
+        labels: ['G1', 'G2', 'G3', 'G4', 'G5', 'G6'],
+        datasets: [
+          { label: 'Pass', data: [93, 89, 91, 87, 84, 91], backgroundColor: '#988FFF', barThickness: 32 },
+          { label: 'Fail', data: [7, 11, 9, 13, 16, 9], backgroundColor: '#FFB2B2', borderRadius: { topLeft: 10, topRight: 10 }, barThickness: 32 }
+        ]
+      },
+      options: { responsive: true, maintainAspectRatio: false, scales: { x: { stacked: true }, y: { stacked: true } }, plugins: { legend: { display: false } } }
+    });
+
+    // --- FINANCIAL SUBTAB PLUGINS ---
+    function renderFinancialCharts() {
+      if(monthlyChartInstance) monthlyChartInstance.destroy();
+      if(pieChartInstance) pieChartInstance.destroy();
+
+      const ctxMonthly = document.getElementById('monthlyCollectionBarChart').getContext('2d');
+      monthlyChartInstance = new Chart(ctxMonthly, {
+        type: 'bar',
+        data: {
+          labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+          datasets: [{ label: 'Collection', data: [40, 66, 59, 44, 89, 47, 63, 57, 86, 66, 66, 79], backgroundColor: '#958CFF', borderRadius: 12, barThickness: 20 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+      });
+
+      const ctxPie = document.getElementById('feeCategoryPieChart').getContext('2d');
+      pieChartInstance = new Chart(ctxPie, {
+        type: 'pie',
+        data: {
+          labels: ['Tution', 'Transport', 'Activity', 'Library', 'Other'],
+          datasets: [{ data: [65, 12, 10, 5, 8], backgroundColor: ['#8E86FF', '#FF9E9E', '#4AD3E6', '#FFB84D', '#4D7CFF'], borderWidth: 0 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right' } } }
+      });
+    }
+
+    // --- ATTENDANCE CHARTS SCHEMATICS IMPLEMENTATION (SCREENSHOT 2026-06-05 174132.PNG & 174143.PNG) ---
+    function renderAttendanceCharts() {
+      if(attnLineInstance) attnLineInstance.destroy();
+      if(attnDonutInstance) attnDonutInstance.destroy();
+      if(attnClassInstance) attnClassInstance.destroy();
+      if(attnWeeklyInstance) attnWeeklyInstance.destroy();
+
+      // CHART 1: Monthly Attendance Students vs Staff Line Chart
+      const ctxAttnLine = document.getElementById('monthlyAttendanceLineChart').getContext('2d');
+      
+      // Gradient structures setup for smooth background fills found inside area paths
+      const gradientStudents = ctxAttnLine.createLinearGradient(0, 0, 0, 300);
+      gradientStudents.addColorStop(0, 'rgba(142, 134, 255, 0.24)');
+      gradientStudents.addColorStop(1, 'rgba(142, 134, 255, 0.01)');
+
+      const gradientStaff = ctxAttnLine.createLinearGradient(0, 0, 0, 300);
+      gradientStaff.addColorStop(0, 'rgba(255, 158, 158, 0.2)');
+      gradientStaff.addColorStop(1, 'rgba(255, 158, 158, 0.01)');
+
+      attnLineInstance = new Chart(ctxAttnLine, {
+        type: 'line',
+        data: {
+          labels: ['Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr'],
+          datasets: [
+            {
+              label: 'Students',
+              data: [90, 87, 92, 85, 79, 93, 89, 91, 88],
+              borderColor: '#8E86FF',
+              backgroundColor: gradientStudents,
+              fill: true,
+              tension: 0.38,
+              pointBackgroundColor: '#FFFFFF',
+              pointBorderColor: '#8E86FF',
+              pointBorderWidth: 2,
+              pointRadius: 4
+            },
+            {
+              label: 'Staff',
+              data: [87, 84, 89, 82, 76, 90, 86, 88, 85],
+              borderColor: '#FF9E9E',
+              backgroundColor: gradientStaff,
+              fill: true,
+              tension: 0.38,
+              pointBackgroundColor: '#FFFFFF',
+              pointBorderColor: '#FF9E9E',
+              pointBorderWidth: 2,
+              pointRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { usePointStyle: true, pointStyle: 'circle', boxWidth: 8, font: { weight: '500' } }
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, border: { display: false }, ticks: { color: '#94A3B8' } },
+            y: { min: 0, max: 100, border: { display: false }, grid: { color: '#F1F5F9' }, ticks: { stepSize: 20, color: '#94A3B8' } }
+          }
+        }
+      });
+
+      // CHART 2: Attendance Breakdown Circular Donut Chart with Center Text '100'
+      const ctxAttnDonut = document.getElementById('attendanceBreakdownDonutChart').getContext('2d');
+      attnDonutInstance = new Chart(ctxAttnDonut, {
+        type: 'doughnut',
+        data: {
+          labels: ['Present', 'Absent', 'Late', 'Excuse'],
+          datasets: [{
+            data: [75, 12, 8, 5],
+            backgroundColor: ['#6355FF', '#FF9E9E', '#4AD3E6', '#FFB84D'],
+            borderWidth: 0,
+            cutout: '72%'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { usePointStyle: true, pointStyle: 'circle', boxWidth: 8, padding: 12 }
+            }
+          }
+        },
+        plugins: [{
+          id: 'centerTextPlugin',
+          beforeDraw(chart) {
+            const { width, height, ctx } = chart;
+            ctx.restore();
+            ctx.font = "bold 24px sans-serif";
+            ctx.textBaseline = "middle";
+            ctx.fillStyle = "#1E293B";
+            const text = "100",
+                  textX = Math.round((width - ctx.measureText(text).width) / 2),
+                  textY = height / 2 - 12; // Adjusted offset relative to bottom legends positioning
+            ctx.fillText(text, textX, textY);
+            ctx.save();
+          }
+        }]
+      });
+
+      // CHART 3: Attendance Rate by Class (Screenshot 174143 - Column Bar Setup)
+      const ctxAttnClass = document.getElementById('attendanceRateByClassChart').getContext('2d');
+      attnClassInstance = new Chart(ctxAttnClass, {
+        type: 'bar',
+        data: {
+          labels: ['Grade 3', 'Grade 4', 'Grade 5', 'Grade 6', 'Grade 7', 'Grade 8'],
+          datasets: [{
+            label: 'Attendance',
+            data: [93, 87, 91, 89, 84, 91],
+            backgroundColor: '#B4AEFF',
+            hoverBackgroundColor: '#8E86FF',
+            borderRadius: 6,
+            barThickness: 24
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom' } },
+          scales: {
+            x: { grid: { display: false }, border: { display: false } },
+            y: { min: 0, max: 100, border: { display: false }, grid: { color: '#F1F5F9' } }
+          }
+        }
+      });
+
+      // CHART 4: Weekly Attendance Distribution Sharp Triangle Area Peak Chart
+      const ctxAttnWeekly = document.getElementById('weeklyAttendanceDistributionChart').getContext('2d');
+      attnWeeklyInstance = new Chart(ctxAttnWeekly, {
+        type: 'line',
+        data: {
+          labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+          datasets: [{
+            label: 'Present',
+            data: [48, 52, 75, 62, 68, 54, 92],
+            borderColor: 'transparent',
+            backgroundColor: 'rgba(142, 134, 255, 0.75)',
+            fill: true,
+            tension: 0, // 0 tension transforms area nodes straight to replicate sharp triangle peaks perfectly
+            pointRadius: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom' } },
+          scales: {
+            x: { grid: { display: false }, border: { display: false } },
+            y: { min: 0, max: 100, border: { display: false }, grid: { color: '#F1F5F9' } }
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>

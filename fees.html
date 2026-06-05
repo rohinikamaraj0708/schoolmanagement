@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSmart - Fee Management</title>
+    <!-- Font Awesome Link for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --sidebar-bg: #2E40DC;
+            --sidebar-active: #4859ED;
+            --bg-light: #F4F9FA;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --border-color: #E2E8F0;
+            
+            /* Stats Colors */
+            --color-collected: #10B981;
+            --color-pending: #F59E0B;
+            --color-overdue: #EF4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- SIDEBAR STYLE --- */
+        .sidebar {
+            width: 260px;
+            background-color: var(--sidebar-bg);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 0;
+        }
+
+        .logo {
+            padding: 10px 24px;
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar ul li {
+            margin: 4px 0;
+            border-top-right-radius: 24px;
+            border-bottom-right-radius: 24px;
+            margin-right: 15px;
+        }
+
+        .sidebar ul li a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 14px 24px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .sidebar ul li.active { background: var(--sidebar-active); }
+        .sidebar ul li.active a { color: #ffffff; }
+
+        /* --- MAIN CONTENT --- */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        /* Header Bar */
+        .header {
+            background-color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .search-wrapper {
+            position: relative;
+            width: 450px;
+        }
+
+        .search-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .search-bar-top {
+            background-color: #F1F5F9;
+            border: none;
+            padding: 10px 15px 10px 40px;
+            border-radius: 20px;
+            width: 100%;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .profile-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .profile-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* Workspace Container */
+        .container { padding: 30px 40px; }
+
+        .page-title-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .page-title h2 { font-size: 24px; font-weight: 700; margin-bottom: 4px; }
+        .page-title p { color: var(--text-muted); font-size: 14px; }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-outline { background-color: white; border: 1px solid var(--border-color); color: var(--text-dark); }
+        .btn-primary { background-color: #2E40DC; color: white; }
+
+        /* Top Summary Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-left: 5px solid var(--border-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .stat-card.collected { border-left-color: var(--color-collected); }
+        .stat-card.pending { border-left-color: var(--color-pending); }
+        .stat-card.overdue { border-left-color: var(--color-overdue); }
+
+        .stat-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        .collected .stat-icon { background-color: #E6F4EA; color: var(--color-collected); }
+        .pending .stat-icon { background-color: #FEF3D6; color: var(--color-pending); }
+        .overdue .stat-icon { background-color: #FCE8E6; color: var(--color-overdue); }
+
+        .stat-info .count { font-size: 26px; font-weight: 700; line-height: 1.2; }
+        .stat-info .label { font-size: 14px; color: var(--text-muted); }
+
+        /* Navigation Sub Tabs UI */
+        .sub-tabs {
+            display: flex;
+            background-color: #DCE6E7;
+            padding: 5px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            width: max-content;
+            gap: 5px;
+        }
+
+        .sub-tab {
+            padding: 10px 20px;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .sub-tab.active {
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* View Panels Trigger */
+        .view-panel { display: none; }
+        .view-panel.active { display: block; }
+
+        /* --- IMAGE 1: FEE STRUCTURE GRID --- */
+        .section-title { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+        .section-desc { color: var(--text-muted); font-size: 14px; margin-bottom: 20px; }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .card-header-info { display: flex; gap: 15px; align-items: flex-start; margin-bottom: 15px; }
+        .card-icon {
+            background-color: #EEF2FF; color: #4F46E5;
+            width: 44px; height: 44px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center; font-size: 20px;
+        }
+        .card-meta h4 { font-size: 16px; font-weight: 700; color: var(--text-dark); }
+        .card-meta p { font-size: 12px; color: var(--text-muted); }
+
+        .card-actions { position: absolute; top: 20px; right: 20px; display: flex; gap: 12px; font-size: 16px; }
+        .action-edit { color: #64748B; cursor: pointer; }
+        .action-delete { color: #EF4444; cursor: pointer; }
+
+        .card-footer-row { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; }
+        .card-amount { font-size: 22px; font-weight: 700; }
+        .badge-annual { background-color: #E6F4EA; color: #137333; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+        .badge-quarterly { background-color: #F1F3FE; color: #1A73E8; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+
+        /* --- FILTERS LAYOUT FOR TABLES --- */
+        .filters-row { display: flex; gap: 15px; margin-bottom: 25px; align-items: center; }
+        .input-filter {
+            background-color: white; border: 1px solid var(--border-color);
+            padding: 10px 15px; border-radius: 8px; outline: none; font-size: 14px;
+        }
+
+        /* --- DATA TABLES (IMAGE 2 & 3) --- */
+        .data-table {
+            width: 100%; border-collapse: collapse; background: white;
+            border-radius: 12px; overflow: hidden; border: 1px solid var(--border-color);
+        }
+        .data-table th, .data-table td { padding: 16px 20px; text-align: left; font-size: 14px; vertical-align: middle; }
+        .data-table th { background-color: #EBF2F3; color: var(--text-dark); font-weight: 600; font-size: 12px; text-transform: uppercase; }
+        .data-table tr { border-bottom: 1px solid var(--border-color); }
+        .data-table tr:last-child { border-bottom: none; }
+
+        .student-profile-td { display: flex; align-items: center; gap: 12px; }
+        .student-profile-td img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+        .student-name-container { display: flex; flex-direction: column; }
+        .student-id-sub { font-size: 11px; color: var(--text-muted); }
+
+        /* Status & Overdue Badges */
+        .badge-paid { background-color: #E6F4EA; color: #10B981; padding: 4px 12px; border-radius: 12px; font-weight: 600; font-size: 13px; }
+        .badge-pending { background-color: #FFF3E0; color: #FB8C00; padding: 4px 12px; border-radius: 12px; font-weight: 600; font-size: 13px; }
+        .badge-overdue { background-color: #FCE8E6; color: #EF4444; padding: 4px 12px; border-radius: 12px; font-weight: 600; font-size: 13px; }
+        
+        .overdue-days { color: #EF4444; font-weight: 700; }
+
+        .btn-reminder {
+            background: none; border: none; color: var(--text-dark); font-weight: 500;
+            cursor: pointer; display: flex; align-items: center; gap: 6px; font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LEFT MENU SIDEBAR -->
+    <div class="sidebar">
+        <div class="logo"><i class="fa-solid fa-graduation-cap"></i> EduSmart</div>
+        <ul>
+            <li><a href="index.html"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+            <li><a href="usermanagement.html"><i class="fa-solid fa-user-group"></i> User Management</a></li>
+            <li><a href="academic.html"><i class="fa-solid fa-book-open"></i> Academic</a></li>
+            <li><a href="atendence.html"><i class="fa-solid fa-calendar-days"></i> Attendance</a></li>
+            <li class="active"><a href="fees.html"><i class="fa-solid fa-credit-card"></i> Fees</a></li>
+            <li><a href="communication.html"><i class="fa-solid fa-comment-dots"></i> Communication</a></li>
+            <li><a href="reports.html"><i class="fa-solid fa-chart-bar"></i> Reports</a></li>
+            <li><a href="document.html"><i class="fa-solid fa-folder"></i> Documents</a></li>
+            <li><a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            <li><a href="#"><i class="fa-solid fa-square-check"></i> Approvals</a></li>
+        </ul>
+    </div>
+
+    <!-- MAIN DASHBOARD CONTENT -->
+    <div class="main-content">
+        <!-- GLOBAL APP HEADER -->
+        <div class="header">
+            <div class="search-wrapper">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" class="search-bar-top" placeholder="Search... /">
+            </div>
+            <div class="header-right">
+                <i class="fa-regular fa-bell" style="font-size: 20px; cursor: pointer;"></i>
+                <div class="profile-info">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150" alt="Sarah Johnson" class="profile-img">
+                    <div>
+                        <div style="font-weight: 700; font-size: 14px;">Sarah Johnson</div>
+                        <div style="color: var(--text-muted); font-size: 12px;">Teacher</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- PAGE MAIN HEADER -->
+            <div class="page-title-section">
+                <div class="page-title">
+                    <h2>Fee Management</h2>
+                    <p>Track fees structure, payments and pending.</p>
+                </div>
+                <button class="btn btn-outline"><i class="fa-solid fa-download"></i> Export Excel</button>
+            </div>
+
+            <!-- TOP STATUS COUNTERS (SAME FOR ALL THREE SCREENSHOTS) -->
+            <div class="stats-grid">
+                <div class="stat-card collected">
+                    <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+                    <div class="stat-info">
+                        <div class="count">$25,200</div>
+                        <div class="label">Total collected</div>
+                    </div>
+                </div>
+                <div class="stat-card pending">
+                    <div class="stat-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                    <div class="stat-info">
+                        <div class="count">$11,800</div>
+                        <div class="label">Pending/Partial</div>
+                    </div>
+                </div>
+                <div class="stat-card overdue">
+                    <div class="stat-icon"><i class="fa-solid fa-house-chimney-crack"></i></div>
+                    <div class="stat-info">
+                        <div class="count">$6,6000</div>
+                        <div class="label">Total overdue</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACTION TABS NAVIGATION (IMAGE TOGGLES) -->
+            <div class="sub-tabs">
+                <div class="sub-tab active" id="tabStructure" onclick="switchFeeTab('structure')"><i class="fa-solid fa-book-bookmark"></i> Fee Structure</div>
+                <div class="sub-tab" id="tabPayments" onclick="switchFeeTab('payments')"><i class="fa-solid fa-money-check-dollar"></i> Payments</div>
+                <div class="sub-tab" id="tabPending" onclick="switchFeeTab('pending')"><i class="fa-solid fa-triangle-exclamation"></i> Pending dues</div>
+            </div>
+
+
+            <!-- ================= SUB PAGE 1: FEE STRUCTURE (IMAGE 1) ================= -->
+            <div id="panelStructure" class="view-panel active">
+                <h3 class="section-title">Fee Categories</h3>
+                <p class="section-desc">Define and manage school fee categories</p>
+
+                <div class="categories-grid">
+                    <!-- Card 1 -->
+                    <div class="category-card">
+                        <div class="card-header-info">
+                            <div class="card-icon"><i class="fa-solid fa-layer-group"></i></div>
+                            <div class="card-meta">
+                                <h4>Tuition Fee</h4>
+                                <p>Grade 3-5</p>
+                            </div>
+                        </div>
+                        <div class="card-actions">
+                            <i class="fa-regular fa-pen-to-square action-edit"></i>
+                            <i class="fa-regular fa-trash-can action-delete"></i>
+                        </div>
+                        <div class="card-footer-row">
+                            <div class="card-amount">$5,200</div>
+                            <span class="badge-annual">Annual</span>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="category-card">
+                        <div class="card-header-info">
+                            <div class="card-icon"><i class="fa-solid fa-layer-group"></i></div>
+                            <div class="card-meta">
+                                <h4>Activity Fee</h4>
+                                <p>Grade 3-8</p>
+                            </div>
+                        </div>
+                        <div class="card-actions"><i class="fa-regular fa-pen-to-square action-edit"></i><i class="fa-regular fa-trash-can action-delete"></i></div>
+                        <div class="card-footer-row">
+                            <div class="card-amount">$800</div>
+                            <span class="badge-annual">Annual</span>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="category-card">
+                        <div class="card-header-info">
+                            <div class="card-icon"><i class="fa-solid fa-layer-group"></i></div>
+                            <div class="card-meta">
+                                <h4>Transport Fee</h4>
+                                <p>Grade 3-8</p>
+                            </div>
+                        </div>
+                        <div class="card-actions"><i class="fa-regular fa-pen-to-square action-edit"></i><i class="fa-regular fa-trash-can action-delete"></i></div>
+                        <div class="card-footer-row">
+                            <div class="card-amount">$1,200</div>
+                            <span class="badge-annual">Annual</span>
+                        </div>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="category-card">
+                        <div class="card-header-info">
+                            <div class="card-icon"><i class="fa-solid fa-layer-group"></i></div>
+                            <div class="card-meta">
+                                <h4>Library Fee</h4>
+                                <p>Grade 3-8</p>
+                            </div>
+                        </div>
+                        <div class="card-actions"><i class="fa-regular fa-pen-to-square action-edit"></i><i class="fa-regular fa-trash-can action-delete"></i></div>
+                        <div class="card-footer-row">
+                            <div class="card-amount">$400</div>
+                            <span class="badge-annual">Annual</span>
+                        </div>
+                    </div>
+                    <!-- Card 5 -->
+                    <div class="category-card">
+                        <div class="card-header-info">
+                            <div class="card-icon"><i class="fa-solid fa-layer-group"></i></div>
+                            <div class="card-meta">
+                                <h4>Lab Fee</h4>
+                                <p>Grade 6-8</p>
+                            </div>
+                        </div>
+                        <div class="card-actions"><i class="fa-regular fa-pen-to-square action-edit"></i><i class="fa-regular fa-trash-can action-delete"></i></div>
+                        <div class="card-footer-row">
+                            <div class="card-amount">$600</div>
+                            <span class="badge-annual">Annual</span>
+                        </div>
+                    </div>
+                    <!-- Card 6 -->
+                    <div class="category-card">
+                        <div class="card-header-info">
+                            <div class="card-icon"><i class="fa-solid fa-layer-group"></i></div>
+                            <div class="card-meta">
+                                <h4>Sports Fee</h4>
+                                <p>Grade 3-8</p>
+                            </div>
+                        </div>
+                        <div class="card-actions"><i class="fa-regular fa-pen-to-square action-edit"></i><i class="fa-regular fa-trash-can action-delete"></i></div>
+                        <div class="card-footer-row">
+                            <div class="card-amount">$350</div>
+                            <span class="badge-quarterly">Quarterly</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ================= SUB PAGE 2: PAYMENTS (IMAGE 2) ================= -->
+            <div id="panelPayments" class="view-panel">
+                <div class="filters-row">
+                    <input type="text" class="input-filter" style="width:280px;" placeholder="Search Student or roll no......">
+                    <select class="input-filter">
+                        <option>All Months</option>
+                        <option>January</option>
+                        <option>October</option>
+                    </select>
+                </div>
+
+                <h3 class="section-title" style="font-size: 16px; margin-bottom: 20px;">Student Payment Records</h3>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Grade & Section</th>
+                            <th>Fee Type</th>
+                            <th>Receipt No.</th>
+                            <th>Amount</th>
+                            <th>Paid Date</th>
+                            <th>Status</th>
+                            <th>Method</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="student-profile-td">
+                                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" alt="Liam">
+                                    <div class="student-name-container">
+                                        <strong>Liam smith</strong>
+                                        <span class="student-id-sub">STD-10231</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Grade 5 - A</td>
+                            <td>Tuition</td>
+                            <td>REC-8821</td>
+                            <td><strong>$2,500</strong></td>
+                            <td>15 Oct 2024</td>
+                            <td><span class="badge-paid">Paid</span></td>
+                            <td>Online</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <!-- ================= SUB PAGE 3: PENDING DUES (IMAGE 3) ================= -->
+            <div id="panelPending" class="view-panel">
+                <h3 class="section-title">Pending Dues</h3>
+                <p class="section-desc" style="margin-bottom: 25px;">5 outstanding records: Total Due <strong style="color: black;">$18,500</strong></p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Grade & Section</th>
+                            <th>Fee Type</th>
+                            <th>Due Amount</th>
+                            <th>Days Overdue</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Row 1 -->
+                        <tr>
+                            <td>
+                                <div class="student-profile-td">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" alt="John">
+                                    <div class="student-name-container">
+                                        <strong>John Smith</strong>
+                                        <span class="student-id-sub">STD-10245</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Grade 6- B</td>
+                            <td>Transport</td>
+                            <td><strong>$6,200</strong></td>
+                            <td>-</td>
+                            <td>2026-04-15</td>
+                            <td><span class="badge-pending">Pending</span></td>
+                            <td><button class="btn-reminder"><i class="fa-regular fa-bell"></i> Remainder</button></td>
+                        </tr>
+                        <!-- Row 2 -->
+                        <tr>
+                            <td>
+                                <div class="student-profile-td">
+                                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100" alt="Michael">
+                                    <div class="student-name-container">
+                                        <strong>Michael Chang</strong>
+                                        <span class="student-id-sub">STD-10258</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Grade 4 - C</td>
+                            <td>Exam</td>
+                            <td><strong>$5,400</strong></td>
+                            <td class="overdue-days">44D</td>
+                            <td>2026-03-15</td>
+                            <td><span class="badge-overdue">Overdue</span></td>
+                            <td><button class="btn-reminder"><i class="fa-regular fa-bell"></i> Remainder</button></td>
+                        </tr>
+                        <!-- Row 3 -->
+                        <tr>
+                            <td>
+                                <div class="student-profile-td">
+                                    <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=100" alt="Ethan">
+                                    <div class="student-name-container">
+                                        <strong>Ethan jones</strong>
+                                        <span class="student-id-sub">STD-10261</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Grade 6 - A</td>
+                            <td>Tuition</td>
+                            <td><strong>$5,800</strong></td>
+                            <td class="overdue-days">38D</td>
+                            <td>2026-03-15</td>
+                            <td><span class="badge-overdue">Overdue</span></td>
+                            <td><button class="btn-reminder"><i class="fa-regular fa-bell"></i> Remainder</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT FOR SWITCHING FUNCTIONALITY -->
+    <script>
+        function switchFeeTab(tabName) {
+            // Remove active style from all sub-navigation tabs
+            document.getElementById('tabStructure').classList.remove('active');
+            document.getElementById('tabPayments').classList.remove('active');
+            document.getElementById('tabPending').classList.remove('active');
+            
+            // Hide all information panels
+            document.getElementById('panelStructure').classList.remove('active');
+            document.getElementById('panelPayments').classList.remove('active');
+            document.getElementById('panelPending').classList.remove('active');
+            
+            // Activate the respective tab and layout panel dynamically
+            if (tabName === 'structure') {
+                document.getElementById('tabStructure').classList.add('active');
+                document.getElementById('panelStructure').classList.add('active');
+            } else if (tabName === 'payments') {
+                document.getElementById('tabPayments').classList.add('active');
+                document.getElementById('panelPayments').classList.add('active');
+            } else if (tabName === 'pending') {
+                document.getElementById('tabPending').classList.add('active');
+                document.getElementById('panelPending').classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>

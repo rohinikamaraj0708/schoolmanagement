@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSmart - Attendance Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --sidebar-bg: #2E40DC;
+            --sidebar-active: #4859ED;
+            --bg-light: #F4F9FA;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --border-color: #E2E8F0;
+            
+            /* Status Colors */
+            --color-present: #10B981;
+            --color-absent: #EF4444;
+            --color-late: #F59E0B;
+            --color-excused: #3B82F6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- SIDEBAR STYLE --- */
+        .sidebar {
+            width: 260px;
+            background-color: var(--sidebar-bg);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 0;
+        }
+
+        .logo {
+            padding: 10px 24px;
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar ul li {
+            margin: 4px 0;
+            border-top-right-radius: 24px;
+            border-bottom-right-radius: 24px;
+            margin-right: 15px;
+        }
+
+        .sidebar ul li a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 14px 24px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .sidebar ul li.active { background: var(--sidebar-active); }
+        .sidebar ul li.active a { color: #ffffff; }
+
+        /* --- MAIN CONTENT --- */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        /* Header Bar */
+        .header {
+            background-color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .search-wrapper {
+            position: relative;
+            width: 450px;
+        }
+
+        .search-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .search-bar-top {
+            background-color: #F1F5F9;
+            border: none;
+            padding: 10px 15px 10px 40px;
+            border-radius: 20px;
+            width: 100%;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .profile-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .profile-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* Workspace Container */
+        .container { padding: 30px 40px; }
+
+        .page-title-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .page-title h2 { font-size: 24px; font-weight: 700; margin-bottom: 4px; }
+        .page-title p { color: var(--text-muted); font-size: 14px; }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+        .btn-outline { background-color: white; border: 1px solid var(--border-color); color: var(--text-dark); }
+        .btn-primary { background-color: #2E40DC; color: white; }
+        .btn-success { background-color: #10B981; color: white; }
+
+        /* Attendance Tabs Button style */
+        .sub-tabs {
+            display: flex;
+            background-color: #DCE6E7;
+            padding: 5px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            width: max-content;
+            gap: 5px;
+        }
+
+        .sub-tab {
+            padding: 10px 20px;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sub-tab.active {
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* --- DYNAMIC VIEW SECTIONS --- */
+        .view-panel { display: none; }
+        .view-panel.active { display: block; }
+
+        /* --- COUNTER CARDS --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+        .stats-grid.staff-grid {
+            grid-template-columns: repeat(3, 1fr);
+            max-width: 900px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-left: 5px solid var(--border-color);
+        }
+        .stat-card.present { border-left-color: var(--color-present); }
+        .stat-card.absent { border-left-color: var(--color-absent); }
+        .stat-card.late { border-left-color: var(--color-late); }
+        .stat-card.excused { border-left-color: var(--color-excused); }
+
+        .stat-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        .present .stat-icon { background-color: #E6F4EA; color: var(--color-present); }
+        .absent .stat-icon { background-color: #FCE8E6; color: var(--color-absent); }
+        .late .stat-icon { background-color: #FEF3D6; color: var(--color-late); }
+        .excused .stat-icon { background-color: #E8F0FE; color: var(--color-excused); }
+
+        .stat-info .count { font-size: 26px; font-weight: 700; line-height: 1.2; }
+        .stat-info .label { font-size: 14px; color: var(--text-muted); }
+
+        /* --- FILTERS ROW --- */
+        .filters-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .filters-left { display: flex; align-items: center; gap: 15px; }
+        .input-filter {
+            background-color: white;
+            border: 1px solid var(--border-color);
+            padding: 10px 15px;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        /* --- DATA TABLE --- */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+        .data-table th, .data-table td { padding: 16px 20px; text-align: left; font-size: 14px; }
+        .data-table th { background-color: #EBF2F3; color: var(--text-dark); font-weight: 600; text-transform: uppercase; font-size: 12px; }
+        .data-table tr { border-bottom: 1px solid var(--border-color); }
+
+        /* Status Action Pills */
+        .status-options { display: flex; gap: 10px; }
+        .status-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-muted);
+            padding: 6px 14px;
+            border-radius: 15px;
+            border: 1px solid #CBD5E1;
+            background: #F8FAFC;
+        }
+        .status-btn.active-present { background-color: #E6F4EA; color: var(--color-present); border-color: var(--color-present); }
+        .status-btn.active-absent { background-color: #FCE8E6; color: var(--color-absent); border-color: var(--color-absent); }
+        .status-btn.active-late { background-color: #FEF3D6; color: var(--color-late); border-color: var(--color-late); }
+
+        .remarks-input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            background-color: #F8FAFC;
+            outline: none;
+            font-size: 13px;
+        }
+
+        /* --- MODAL POPUP STYLING --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 1000;
+            visibility: hidden; opacity: 0;
+            transition: all 0.3s ease;
+        }
+        .modal-overlay.open { visibility: visible; opacity: 1; }
+        .modal-box {
+            background-color: white;
+            padding: 30px;
+            border-radius: 16px;
+            width: 420px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .modal-box h3 { margin-bottom: 20px; font-size: 18px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 500; }
+        .form-group input, .form-group select {
+            width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 8px; outline: none;
+        }
+        .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo"><i class="fa-solid fa-graduation-cap"></i> EduSmart</div>
+        <ul>
+            <li><a href="index.html"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+            <li><a href="usermanagement.html"><i class="fa-solid fa-user-group"></i> User Management</a></li>
+            <li><a href="academic.html"><i class="fa-solid fa-book-open"></i> Academic</a></li>
+            <li class="active"><a href="atendence.html"><i class="fa-solid fa-calendar-days"></i> Attendance</a></li>
+            <li><a href="fees.html"><i class="fa-solid fa-credit-card"></i> Fees</a></li>
+            <li><a href="#"><i class="fa-solid fa-comment-dots"></i> Communication</a></li>
+            <li><a href="#"><i class="fa-solid fa-chart-bar"></i> Reports</a></li>
+            <li><a href="#"><i class="fa-solid fa-folder"></i> Documents</a></li>
+            <li><a href="#"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            <li><a href="#"><i class="fa-solid fa-square-check"></i> Approvals</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <div class="search-wrapper">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" class="search-bar-top" placeholder="Search... /">
+            </div>
+            <div class="header-right">
+                <i class="fa-regular fa-bell" style="font-size: 20px; cursor: pointer;"></i>
+                <div class="profile-info">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150" alt="Sarah Johnson" class="profile-img">
+                    <div>
+                        <div style="font-weight: 700; font-size: 14px;">Sarah Johnson</div>
+                        <div style="color: var(--text-muted); font-size: 12px;">Teacher</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="page-title-section">
+                <div class="page-title">
+                    <h2>Attendance</h2>
+                    <p>Track and manage student and staff attendance</p>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn btn-success" id="addStudentBtn" onclick="openStudentModal()"><i class="fa-solid fa-user-plus"></i> Add Student</button>
+                    <button class="btn btn-outline"><i class="fa-solid fa-download"></i> Export Excel</button>
+                </div>
+            </div>
+
+            <div class="sub-tabs">
+                <div class="sub-tab active" id="tabStudent" onclick="switchView('student')"><i class="fa-solid fa-user-graduate"></i> Student Attendance</div>
+                <div class="sub-tab" id="tabStaff" onclick="switchView('staff')"><i class="fa-solid fa-user-tie"></i> Staff Attendance</div>
+            </div>
+
+
+            <div id="studentPanel" class="view-panel active">
+                <div class="stats-grid">
+                    <div class="stat-card present"><div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div><div class="stat-info"><div class="count" id="studentPresentCount">2</div><div class="label">Present</div></div></div>
+                    <div class="stat-card absent"><div class="stat-icon"><i class="fa-solid fa-circle-xmark"></i></div><div class="stat-info"><div class="count" id="studentAbsentCount">1</div><div class="label">Absent</div></div></div>
+                    <div class="stat-card late"><div class="stat-icon"><i class="fa-solid fa-clock"></i></div><div class="stat-info"><div class="count" id="studentLateCount">0</div><div class="label">Late</div></div></div>
+                    <div class="stat-card excused"><div class="stat-icon"><i class="fa-solid fa-calendar-day"></i></div><div class="stat-info"><div class="count">1</div><div class="label">Excused</div></div></div>
+                </div>
+
+                <div class="filters-row">
+                    <div class="filters-left">
+                        <input type="text" class="input-filter" style="width:250px;" placeholder="Search Student or roll no.....">
+                        <input type="date" class="input-filter" value="2026-04-14">
+                        <select class="input-filter"><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option></select>
+                    </div>
+                    <button class="btn btn-primary">Save Batch</button>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Student</th><th>Roll No</th><th>Class</th><th>Status</th><th>Remarks</th></tr>
+                    </thead>
+                    <tbody id="studentTableBody">
+                        </tbody>
+                </table>
+            </div>
+
+
+            <div id="staffPanel" class="view-panel">
+                <div class="stats-grid staff-grid">
+                    <div class="stat-card present"><div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div><div class="stat-info"><div class="count">9</div><div class="label">Present</div></div></div>
+                    <div class="stat-card absent"><div class="stat-icon"><i class="fa-solid fa-circle-xmark"></i></div><div class="stat-info"><div class="count">1</div><div class="label">Absent</div></div></div>
+                    <div class="stat-card late"><div class="stat-icon"><i class="fa-solid fa-clock"></i></div><div class="stat-info"><div class="count">0</div><div class="label">Late</div></div></div>
+                </div>
+
+                <div class="filters-row">
+                    <div class="filters-left">
+                        <input type="text" class="input-filter" style="width:250px;" placeholder="Search staff.....">
+                        <input type="date" class="input-filter" value="2026-04-14">
+                        <select class="input-filter"><option>All Departments</option></select>
+                    </div>
+                    <button class="btn btn-primary">Save Batch</button>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Staff Details</th><th>Employee ID</th><th>Departments</th><th>Role</th><th>Status</th><th>Actions</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>James Anderson</strong></td><td>EMP-1001</td><td>Mathematics</td><td>Senior Teacher</td>
+                            <td><div class="status-options"><span class="status-btn active-present"><i class="fa-solid fa-check"></i> Present</span></div></td>
+                            <td><input type="text" class="remarks-input" placeholder="Add remarks"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="studentModal">
+        <div class="modal-box">
+            <h3>Add New Student</h3>
+            <form onsubmit="saveNewStudent(event)">
+                <div class="form-group">
+                    <label>Student Full Name</label>
+                    <input type="text" id="newStudentName" required placeholder="e.g. Liam Smith">
+                </div>
+                <div class="form-group">
+                    <label>Roll Number / Admission No</label>
+                    <input type="text" id="newStudentRoll" required placeholder="e.g. ADM004">
+                </div>
+                <div class="form-group">
+                    <label>Class & Section</label>
+                    <input type="text" id="newStudentClass" required placeholder="e.g. Grade 5 A">
+                </div>
+                <div class="form-group">
+                    <label>Default Attendance Status</label>
+                    <select id="newStudentStatus">
+                        <option value="Present">Present</option>
+                        <option value="Absent">Absent</option>
+                        <option value="Late">Late</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeStudentModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary" style="background-color: #2E40DC;">Add to List</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Initial Student Array Data
+        let studentsData = [
+            { name: "Liam Smith", roll: "ADM001", class: "Grade 5 A", status: "Present", remarks: "" },
+            { name: "Noah Johnson", roll: "ADM002", class: "Grade 4 A", status: "Present", remarks: "" },
+            { name: "Emily Brown", roll: "ADM003", class: "Grade 6 B", status: "Absent", remarks: "Sick leave" }
+        ];
+
+        // Switch Tabs view logic
+        function switchView(type) {
+            document.getElementById('tabStudent').classList.remove('active');
+            document.getElementById('tabStaff').classList.remove('active');
+            document.getElementById('studentPanel').classList.remove('active');
+            document.getElementById('staffPanel').classList.remove('active');
+            
+            const addBtn = document.getElementById('addStudentBtn');
+
+            if(type === 'student') {
+                document.getElementById('tabStudent').classList.add('active');
+                document.getElementById('studentPanel').classList.add('active');
+                addBtn.style.display = "flex"; // Show button on Student section
+            } else {
+                document.getElementById('tabStaff').classList.add('active');
+                document.getElementById('staffPanel').classList.add('active');
+                addBtn.style.display = "none";  // Hide button on Staff section
+            }
+        }
+
+        // Render Student Dynamic Row Table
+        function renderStudentsTable() {
+            const tbody = document.getElementById('studentTableBody');
+            tbody.innerHTML = '';
+
+            let presentCount = 0;
+            let absentCount = 0;
+            let lateCount = 0;
+
+            studentsData.forEach((student, index) => {
+                // Counting status live updates
+                if(student.status === "Present") presentCount++;
+                if(student.status === "Absent") absentCount++;
+                if(student.status === "Late") lateCount++;
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td><strong>${student.name}</strong></td>
+                        <td>${student.roll}</td>
+                        <td>${student.class}</td>
+                        <td>
+                            <div class="status-options">
+                                <span class="status-btn ${student.status === 'Present' ? 'active-present' : ''}" onclick="updateStatus(${index}, 'Present')"><i class="fa-solid fa-check"></i> Present</span>
+                                <span class="status-btn ${student.status === 'Absent' ? 'active-absent' : ''}" onclick="updateStatus(${index}, 'Absent')"><i class="fa-solid fa-xmark"></i> Absent</span>
+                                <span class="status-btn ${student.status === 'Late' ? 'active-late' : ''}" onclick="updateStatus(${index}, 'Late')"><i class="fa-regular fa-clock"></i> Late</span>
+                            </div>
+                        </td>
+                        <td><input type="text" class="remarks-input" value="${student.remarks}" placeholder="Add remarks" onchange="studentsData[${index}].remarks = this.value"></td>
+                    </tr>
+                `;
+            });
+
+            // Push counted data into Dashboard elements
+            document.getElementById('studentPresentCount').innerText = presentCount;
+            document.getElementById('studentAbsentCount').innerText = absentCount;
+            document.getElementById('studentLateCount').innerText = lateCount;
+        }
+
+        // Update single student status from click events directly
+        function updateStatus(index, newStatus) {
+            studentsData[index].status = newStatus;
+            renderStudentsTable();
+        }
+
+        // Modal triggers
+        function openStudentModal() { document.getElementById('studentModal').classList.add('open'); }
+        function closeStudentModal() { document.getElementById('studentModal').classList.remove('open'); }
+
+        // Form submit and push action
+        function saveNewStudent(event) {
+            event.preventDefault();
+            
+            let newStudent = {
+                name: document.getElementById('newStudentName').value,
+                roll: document.getElementById('newStudentRoll').value,
+                class: document.getElementById('newStudentClass').value,
+                status: document.getElementById('newStudentStatus').value,
+                remarks: ""
+            };
+
+            // push into object array list
+            studentsData.push(newStudent);
+
+            // refresh view panel and reset fields
+            renderStudentsTable();
+            closeStudentModal();
+            event.target.reset();
+        }
+
+        // Load content initially
+        window.onload = () => {
+            renderStudentsTable();
+        };
+    </script>
+</body>
+</html>
