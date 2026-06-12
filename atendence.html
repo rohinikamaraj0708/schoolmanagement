@@ -329,6 +329,25 @@
             width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 8px; outline: none;
         }
         .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+
+        .logout-section {
+    margin-top: auto;
+    padding: 20px;
+}
+
+.logout-section a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: white;
+    background:blue;
+    padding: 12px;
+    border-radius: 8px;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
     </style>
 </head>
 <body>
@@ -346,7 +365,15 @@
             <li><a href="#"><i class="fa-solid fa-folder"></i> Documents</a></li>
             <li><a href="#"><i class="fa-solid fa-gear"></i> Settings</a></li>
             <li><a href="#"><i class="fa-solid fa-square-check"></i> Approvals</a></li>
+
         </ul>
+        <div class="logout-section">
+  <a href="#" id="logoutBtn">
+    <i class="fa-solid fa-right-from-bracket"></i>
+    Logout
+  </a>
+</div>
+
     </div>
 
     <div class="main-content">

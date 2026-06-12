@@ -1,6 +1,8 @@
+
 // ==========================================================
 // 📈 1. ATTENDANCE CHART (LINE CHART)
 // ==========================================================
+
 const ctx1 = document.getElementById('attendanceChart');
 
 new Chart(ctx1, {
@@ -10,9 +12,9 @@ new Chart(ctx1, {
     datasets: [{
       label: 'Attendance %',
       data: [50, 55, 75, 65, 80, 70, 90],
-      borderColor: '#2b43cc', /* Matching the premium blue dashboard theme */
+      borderColor: '#2b43cc',
       backgroundColor: 'rgba(43, 67, 204, 0.1)',
-      tension: 0.3, /* Smooth lines */
+      tension: 0.3,
       fill: true
     }]
   },
@@ -25,6 +27,7 @@ new Chart(ctx1, {
 // ==========================================================
 // 📊 2. FEE COLLECTION CHART (BAR CHART)
 // ==========================================================
+
 const ctx2 = document.getElementById('feeChart');
 
 new Chart(ctx2, {
@@ -35,7 +38,7 @@ new Chart(ctx2, {
       label: 'Fees Collected',
       data: [40, 70, 60, 50, 90, 55],
       backgroundColor: '#7e89d8',
-      borderRadius: 6 /* Rounded bars */
+      borderRadius: 6
     }]
   },
   options: {
@@ -45,49 +48,349 @@ new Chart(ctx2, {
 });
 
 // ==========================================================
-// 🎯 3. ADD STUDENT MODAL POPUP INTERACTION LOGIC
+// ⏰ 3. REAL TIME CLOCK
 // ==========================================================
 
-// HTML elements-ai select செய்கிறோம்
+function updateClock() {
+
+  const now = new Date();
+
+  const time = now.toLocaleTimeString();
+
+  document.getElementById("clock").innerText = time;
+}
+
+setInterval(updateClock, 1000);
+
+updateClock();
+
+// ==========================================================
+// 🔍 4. SEARCH FUNCTION
+// ==========================================================
+
+const searchInput = document.getElementById("searchInput");
+
+searchInput.addEventListener("keyup", () => {
+
+  const value = searchInput.value.toLowerCase();
+
+  const activityItems = document.querySelectorAll(".activity-item");
+
+  activityItems.forEach((item) => {
+
+    const text = item.innerText.toLowerCase();
+
+    if (text.includes(value)) {
+
+      item.style.display = "block";
+
+    } else {
+
+      item.style.display = "none";
+
+    }
+
+  });
+
+});
+
+// ==========================================================
+// 🌙 5. DARK MODE
+// ==========================================================
+
+const themeToggle = document.getElementById("themeToggle");
+
+themeToggle.addEventListener("click", () => {
+
+  document.body.classList.toggle("dark-mode");
+
+});
+
+// ==========================================================
+// 🎯 6. MODAL + ADD STUDENT FUNCTION
+// ==========================================================
+
 const modal = document.getElementById('studentModal');
-const addStudentBtn = document.querySelector('.header button:not(.primary)'); 
+
+const addStudentBtn = document.getElementById('addStudentBtn');
+
 const closeModalBtn = document.getElementById('closeModal');
+
 const cancelBtn = document.getElementById('cancelBtn');
+
 const studentForm = document.getElementById('studentForm');
 
-// "+ Add Student" button click panna popup open aagum
+const studentCount = document.getElementById("studentCount");
+
+const toast = document.getElementById("toast");
+
+let count = 1250;
+
+// ==========================================================
+// OPEN MODAL
+// ==========================================================
+
 addStudentBtn.addEventListener('click', () => {
+
   modal.classList.add('open');
+
 });
 
-// Popup-ai close panni form-ai clear panna reusable function
+// ==========================================================
+// CLOSE MODAL
+// ==========================================================
+
 const hideModal = () => {
+
   modal.classList.remove('open');
-  studentForm.reset(); 
+
+  studentForm.reset();
+
 };
 
-// Close 'X' mark matrum Cancel button clicks handle pannugirom
 closeModalBtn.addEventListener('click', hideModal);
+
 cancelBtn.addEventListener('click', hideModal);
 
-// Popup pettiku veliya (dark background-la) click panna auto-close aagum
+// ==========================================================
+// CLICK OUTSIDE MODAL CLOSE
+// ==========================================================
+
 window.addEventListener('click', (e) => {
-  if (e.target === modal) { 
-    hideModal(); 
+
+  if (e.target === modal) {
+
+    hideModal();
+
   }
+
 });
 
-// Form submit aagum podhu inputs-ai collect panni alert kaatugirom
+// ==========================================================
+// FORM SUBMIT
+// ==========================================================
+
 studentForm.addEventListener('submit', (e) => {
-  e.preventDefault(); // Page reload aavadhai thadukkum
-  
+
+  e.preventDefault();
+
   const name = document.getElementById('studentName').value;
+
   const grade = document.getElementById('studentGrade').value;
+
   const parent = document.getElementById('parentName').value;
 
-  // Data success alert message show aagiradhu
-  alert(`✨ Success! Student Added:\nName: ${name}\nGrade: ${grade}\nParent: ${parent}`);
-  
-  // Popup-ai close seigirom
+  // ==========================================================
+  // STUDENT COUNT UPDATE
+  // ==========================================================
+
+  count++;
+
+  studentCount.innerText = count;
+
+  // ==========================================================
+  // SAVE TO LOCAL STORAGE
+  // ==========================================================
+
+  const studentData = {
+
+    name: name,
+
+    grade: grade,
+
+    parent: parent
+
+  };
+
+  localStorage.setItem("student", JSON.stringify(studentData));
+
+  // ==========================================================
+  // TOAST MESSAGE
+  // ==========================================================
+
+  toast.style.display = "block";
+
+  setTimeout(() => {
+
+    toast.style.display = "none";
+
+  }, 3000);
+
+  // ==========================================================
+  // SUCCESS ALERT
+  // ==========================================================
+
+  alert(
+    `✨ Student Added Successfully!\n\nName: ${name}\nGrade: ${grade}\nParent: ${parent}`
+  );
+
+  // ==========================================================
+  // CLOSE MODAL
+  // ==========================================================
+
   hideModal();
+
 });
+
+// ==========================================================
+// ✅ APPROVAL SYSTEM
+// ==========================================================
+
+const approveButtons = document.querySelectorAll(".approve");
+
+const rejectButtons = document.querySelectorAll(".reject");
+
+const approvalToast = document.getElementById("approvalToast");
+
+// ==========================================================
+// TOAST FUNCTION
+// ==========================================================
+
+function showToast(message, color){
+
+  approvalToast.innerText = message;
+
+  approvalToast.style.background = color;
+
+  approvalToast.style.display = "block";
+
+  setTimeout(() => {
+
+    approvalToast.style.display = "none";
+
+  }, 3000);
+
+}
+
+// ==========================================================
+// APPROVE BUTTON
+// ==========================================================
+
+approveButtons.forEach((button) => {
+
+  button.addEventListener("click", () => {
+
+    const approvalBox = button.closest(".approval-box");
+
+    const userName =
+      approvalBox.querySelector("h4").innerText;
+
+    // STATUS TEXT
+
+    const status = document.createElement("p");
+
+    status.innerText = "✅ Approved";
+
+    status.classList.add("status-approved");
+
+    approvalBox.appendChild(status);
+
+    // DISABLE BUTTONS
+
+    approvalBox.querySelector(".btn-group").remove();
+
+    // TOAST MESSAGE
+
+    showToast(`${userName} Approved`, "#059669");
+
+    // SAVE HISTORY
+
+    saveApprovalHistory(userName, "Approved");
+
+    // AUTO REMOVE
+
+    setTimeout(() => {
+
+      approvalBox.remove();
+
+    }, 2000);
+
+  });
+
+});
+
+// ==========================================================
+// REJECT BUTTON
+// ==========================================================
+
+rejectButtons.forEach((button) => {
+
+  button.addEventListener("click", () => {
+
+    const approvalBox = button.closest(".approval-box");
+
+    const userName =
+      approvalBox.querySelector("h4").innerText;
+
+    // STATUS TEXT
+
+    const status = document.createElement("p");
+
+    status.innerText = "❌ Rejected";
+
+    status.classList.add("status-rejected");
+
+    approvalBox.appendChild(status);
+
+    // REMOVE BUTTONS
+
+    approvalBox.querySelector(".btn-group").remove();
+
+    // TOAST MESSAGE
+
+    showToast(`${userName} Rejected`, "#ef4444");
+
+    // SAVE HISTORY
+
+    saveApprovalHistory(userName, "Rejected");
+
+    // AUTO REMOVE
+
+    setTimeout(() => {
+
+      approvalBox.remove();
+
+    }, 2000);
+
+  });
+
+});
+
+// ==========================================================
+// SAVE APPROVAL HISTORY
+// ==========================================================
+
+function saveApprovalHistory(name, status){
+
+  let history =
+    JSON.parse(localStorage.getItem("approvalHistory"))
+    || [];
+
+  history.push({
+
+    name: name,
+
+    status: status,
+
+    time: new Date().toLocaleString()
+
+  });
+
+  localStorage.setItem(
+    "approvalHistory",
+    JSON.stringify(history)
+  );
+
+}
+const logoutBtn = document.getElementById("logoutBtn");
+
+logoutBtn.addEventListener("click", function () {
+
+    const confirmLogout = confirm("Are you sure you want to logout?");
+
+    if(confirmLogout){
+        window.location.href = "login.html";
+    }
+
+});
+

@@ -1,160 +1,434 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EduSmart Dashboard</title>
+
   <link rel="stylesheet" href="Assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
+
 <body>
 
 <div class="container">
 
+  <!-- SIDEBAR -->
+
   <aside class="sidebar">
-    <h2>🎓 EduSmart</h2>
-    <ul>
-    <li class="active"><a href="index.html">Dashboard</a></li>
-    <li><a href="usermanagement.html">User Management</a></li>
-    <li><a href="academic.html">Academic</a></li>
-    <li><a href="atendence.html">Attendance</a></li>
-    <li><a href="fees.html">Fees</a></li>
-    <li><a href="communication.html">Communication</a></li>
-    <li><a href="reports.html">Reports</a></li>
-    <li><a href="document.html">Documents</a></li>
-    <li><a href="settings.html">Settings</a></li>
-    <li><a href="approvals.html">Approvals</a></li>
+
+    <div class="logo">
+             <i class="fa-solid fa-graduation-cap"></i> EduSmart
+        </div>
+
+ 
+      
+<ul>
+
+  <li class="active">
+    <a href="index.html">
+      <i class="fa-solid fa-house"></i>
+      Dashboard
+    </a>
+  </li>
+
+  <li>
+    <a href="usermanagement.html">
+      <i class="fa-solid fa-users"></i>
+      User Management
+    </a>
+  </li>
+
+  <li>
+    <a href="academic.html">
+      <i class="fa-solid fa-book"></i>
+      Academic
+    </a>
+  </li>
+
+  <li>
+    <a href="attendance.html">
+      <i class="fa-solid fa-calendar-check"></i>
+      Attendance
+    </a>
+  </li>
+
+  <li>
+    <a href="fees.html">
+      <i class="fa-solid fa-money-bill"></i>
+      Fees
+    </a>
+  </li>
+
+  <li>
+    <a href="communication.html">
+      <i class="fa-solid fa-message"></i>
+      Communication
+    </a>
+  </li>
+
+  <li>
+    <a href="reports.html">
+      <i class="fa-solid fa-chart-line"></i>
+      Reports
+    </a>
+  </li>
+
+  <li>
+    <a href="document.html">
+      <i class="fa-solid fa-file"></i>
+      Documents
+    </a>
+  </li>
+
+  <li>
+    <a href="settings.html">
+      <i class="fa-solid fa-gear"></i>
+      Settings
+    </a>
+  </li>
+
+  <li>
+    <a href="approvals.html">
+      <i class="fa-solid fa-circle-check"></i>
+      Approvals
+    </a>
+  </li>
+  
+
 </ul>
+<div class="logout-section">
+  <a href="#" id="logoutBtn">
+    <i class="fa-solid fa-right-from-bracket"></i>
+    Logout
+  </a>
+</div>
+
+    
+
   </aside>
+
+  <!-- MAIN -->
 
   <main class="main">
 
+    <!-- TOPBAR -->
+
     <div class="topbar">
-      <input type="text" placeholder="Search..." />
-      <div class="profile">
-        <span>Sarah Johnson</span>
-      </div>
+
+      <div id="clock"></div>
+
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search activity..."
+      >
+      <div class="profile-section">
+                <i class="fa-regular fa-bell" style="font-size: 20px; cursor: pointer;"></i>
+                <div class="profile-info">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150" alt="Teacher Avatar" class="profile-img">
+                    <div>
+                        <div style="font-weight: 600; font-size: 14px;">Sarah Johnson</div>
+                        <div style="color: var(--text-muted); font-size: 12px;">Teacher</div>
+                    </div>
+                </div>
+        </div>
+      <button id="themeToggle">🌙</button>
+
     </div>
+
+    <!-- HEADER -->
 
     <div class="header">
+
       <h1>Dashboard</h1>
+
       <div class="header-buttons">
-        <button>+ Add Student</button>
-        <button class="primary">New Announcement</button>
+
+        <button id="addStudentBtn">
+          + Add Student
+        </button>
+
+        <button class="primary">
+          New Announcement
+        </button>
+
       </div>
+
     </div>
+
+    <!-- CARDS -->
 
     <div class="cards">
-      <div class="card">👨‍🎓 <h3>1250</h3><p>Total Students</p></div>
-      <div class="card">👨‍🏫 <h3>85</h3><p>Total Staff</p></div>
-      <div class="card">📘 <h3>48</h3><p>Total Classes</p></div>
-      <div class="card">💰 <h3>152k</h3><p>Total Revenue</p></div>
+
+      <div class="card">
+        👨‍🎓
+        <h3 id="studentCount">1250</h3>
+        <p>Total Students</p>
+      </div>
+
+      <div class="card">
+        👨‍🏫
+        <h3>85</h3>
+        <p>Total Staff</p>
+      </div>
+
+      <div class="card">
+        📘
+        <h3>48</h3>
+        <p>Total Classes</p>
+      </div>
+
+      <div class="card">
+        💰
+        <h3>152k</h3>
+        <p>Total Revenue</p>
+      </div>
+
     </div>
+
+    <!-- CHARTS -->
 
     <div class="charts">
+
       <div class="chart-box">
+
         <h3>Attendance Overview</h3>
+
         <canvas id="attendanceChart"></canvas>
+
       </div>
 
       <div class="chart-box">
+
         <h3>Fee Collection</h3>
+
         <canvas id="feeChart"></canvas>
+
       </div>
+
     </div>
+
+    <!-- BOTTOM SECTION -->
 
     <div class="bottom-section">
 
+      <!-- RECENT ACTIVITY -->
+
       <div class="bottom-card">
+
         <h2>Recent Activity</h2>
+
         <p class="sub-text">Live update from today</p>
+
         <div class="activity-list">
+
           <div class="activity-item">
             <h4>Liam Smith admitted to Grade 5</h4>
             <p>Admin Elena • 3 minutes ago</p>
           </div>
+
           <div class="activity-item">
             <h4>Emily Brown paid fee for Term 1</h4>
             <p>Emily Brown • 12 minutes ago</p>
           </div>
+
           <div class="activity-item">
             <h4>Attendance marked for Grade 5A</h4>
             <p>Sarah Connor • 2 hours ago</p>
           </div>
+
         </div>
+
       </div>
 
+      <!-- ALERT -->
+
       <div class="bottom-card">
+
         <h2>Alert</h2>
+
         <p class="sub-text">4 unread notifications</p>
+
         <div class="alert-list">
+
           <div class="alert-box">
             <h4>New Admission Request</h4>
             <p>A new admission request has been submitted.</p>
           </div>
+
           <div class="alert-box warning">
             <h4>Fee payment overdue</h4>
             <p>12 students have overdue payments.</p>
           </div>
+
         </div>
+
       </div>
+
+      <!-- APPROVALS -->
 
       <div class="bottom-card">
+
         <h2>Pending Approvals</h2>
+
         <p class="sub-text">Require your action</p>
+
         <div class="approval-list">
+
           <div class="approval-box">
+
             <h4>Sarah Connor</h4>
+
             <p>Medical leave request</p>
+
             <div class="btn-group">
-              <button class="approve">Approve</button>
-              <button class="reject">Reject</button>
+
+              <button class="approve">
+                Approve
+              </button>
+
+              <button class="reject">
+                Reject
+              </button>
+
             </div>
+
           </div>
+
           <div class="approval-box">
+
             <h4>James Porter</h4>
+
             <p>Attendance correction</p>
+
             <div class="btn-group">
-              <button class="approve">Approve</button>
-              <button class="reject">Reject</button>
+
+              <button class="approve">
+                Approve
+              </button>
+
+              <button class="reject">
+                Reject
+              </button>
+
             </div>
+
           </div>
+
         </div>
+
       </div>
 
-    </div> </main> 
-</div> 
-</main> 
-</div> 
-
-<div id="studentModal" class="modal">
-  <div class="modal-content">
-    <div class="modal-header">
-      <h2>Add New Student</h2>
-      <span class="close-btn" id="closeModal">&times;</span>
     </div>
-    <form id="studentForm">
-      <div class="form-group">
-        <label for="studentName">Student Name</label>
-        <input type="text" id="studentName" placeholder="Enter full name" required>
-      </div>
-      <div class="form-group">
-        <label for="studentGrade">Grade / Class</label>
-        <input type="text" id="studentGrade" placeholder="e.g., Grade 5A" required>
-      </div>
-      <div class="form-group">
-        <label for="parentName">Parent Name</label>
-        <input type="text" id="parentName" placeholder="Enter parent name" required>
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn-cancel" id="cancelBtn">Cancel</button>
-        <button type="submit" class="btn-submit">Save Student</button>
-      </div>
-    </form>
-  </div>
+
+  </main>
+
 </div>
 
+<!-- ADD STUDENT MODAL -->
+
+<div id="studentModal" class="modal">
+
+  <div class="modal-content">
+
+    <div class="modal-header">
+
+      <h2>Add New Student</h2>
+
+      <span
+        class="close-btn"
+        id="closeModal"
+      >
+        &times;
+      </span>
+
+    </div>
+
+    <form id="studentForm">
+
+      <div class="form-group">
+
+        <label>Student Name</label>
+
+        <input
+          type="text"
+          id="studentName"
+          placeholder="Enter student name"
+          required
+        >
+
+      </div>
+
+      <div class="form-group">
+
+        <label>Grade</label>
+
+        <input
+          type="text"
+          id="studentGrade"
+          placeholder="Enter grade"
+          required
+        >
+
+      </div>
+
+      <div class="form-group">
+
+        <label>Parent Name</label>
+
+        <input
+          type="text"
+          id="parentName"
+          placeholder="Enter parent name"
+          required
+        >
+
+      </div>
+
+      <div class="modal-actions">
+
+        <button
+          type="button"
+          id="cancelBtn"
+          class="btn-cancel"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="btn-submit"
+        >
+          Save Student
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
+<!-- TOASTS -->
+
+<div id="toast">
+  Student Added Successfully
+</div>
+
+<div id="approvalToast">
+  Action Completed
+</div>
+
+<!-- CHART JS -->
+
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- CUSTOM JS -->
+
 <script src="Assets/js/script.js"></script>
 
-</body> </html>
-
+</body>
 </html>

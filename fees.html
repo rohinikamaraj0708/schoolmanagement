@@ -308,6 +308,25 @@
             background: none; border: none; color: var(--text-dark); font-weight: 500;
             cursor: pointer; display: flex; align-items: center; gap: 6px; font-size: 13px;
         }
+
+        .logout-section {
+    margin-top: auto;
+    padding: 20px;
+}
+
+.logout-section a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: white;
+    background:blue;
+    padding: 12px;
+    border-radius: 8px;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
     </style>
 </head>
 <body>
@@ -325,8 +344,15 @@
             <li><a href="reports.html"><i class="fa-solid fa-chart-bar"></i> Reports</a></li>
             <li><a href="document.html"><i class="fa-solid fa-folder"></i> Documents</a></li>
             <li><a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
-            <li><a href="#"><i class="fa-solid fa-square-check"></i> Approvals</a></li>
+            <li><a href="approvals.html"><i class="fa-solid fa-square-check"></i> Approvals</a></li>
         </ul>
+        <div class="logout-section">
+            <a href="#" id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+            </div>
+
     </div>
 
     <!-- MAIN DASHBOARD CONTENT -->

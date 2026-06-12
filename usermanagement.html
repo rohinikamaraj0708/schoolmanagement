@@ -414,25 +414,52 @@
             gap: 10px;
             margin-top: 20px;
         }
+        .logout-section {
+    margin-top: auto;
+    padding: 20px;
+}
+
+.logout-section a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: white;
+    background:blue;
+    padding: 12px;
+    border-radius: 8px;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+
+
     </style>
 </head>
 <body>
 
     <div class="sidebar">
         <div class="logo">
-            <i class="fa-solid <i class="fa-solid fa-graduation-cap"></i> EduSmart
+             <i class="fa-solid fa-graduation-cap"></i> EduSmart
         </div>
         <a href="index.html" class="menu-item"><i class="fa-solid fa-gauge"></i> Dashboard</a>
         <a href="usermanagement.html" class="menu-item active"><i class="fa-solid fa-user-group"></i> User Management</a>
         <a href="academic.html" class="menu-item"><i class="fa-solid fa-book-open"></i> Academic</a>
-        <a href="#" class="menu-item"><i class="fa-solid fa-calendar-days"></i> Attendance</a>
-        <a href="#" class="menu-item"><i class="fa-solid fa-credit-card"></i> Fees</a>
-        <a href="#" class="menu-item"><i class="fa-solid fa-comment-dots"></i> Communication</a>
-        <a href="#" class="menu-item"><i class="fa-solid fa-chart-simple"></i> Reports</a>
-        <a href="#" class="menu-item"><i class="fa-solid fa-folder"></i> Documents</a>
-        <a href="#" class="menu-item"><i class="fa-solid fa-gear"></i> Settings</a>
-        <a href="#" class="menu-item"><i class="fa-solid fa-circle-check"></i> Approvals</a>
+        <a href="atendence.html" class="menu-item"><i class="fa-solid fa-calendar-days"></i> Attendance</a>
+        <a href="fees.html" class="menu-item"><i class="fa-solid fa-credit-card"></i> Fees</a>
+        <a href="communication.html" class="menu-item"><i class="fa-solid fa-comment-dots"></i> Communication</a>
+        <a href="reports.html" class="menu-item"><i class="fa-solid fa-chart-simple"></i> Reports</a>
+        <a href="document.html" class="menu-item"><i class="fa-solid fa-folder"></i> Documents</a>
+        <a href="settings.html" class="menu-item"><i class="fa-solid fa-gear"></i> Settings</a>
+        <a href="approvals.html" class="menu-item"><i class="fa-solid fa-circle-check"></i> Approvals</a>
+        <div class="logout-section">
+  <a href="#" id="logoutBtn">
+    <i class="fa-solid fa-right-from-bracket"></i>
+    Logout
+  </a>
+</div>
     </div>
+    
 
     <div class="main-content">
         <div class="header">
@@ -461,12 +488,149 @@
                 </div>
             </div>
 
-            <div class="tabs">
-                <div class="tab active">Students <span id="student-count">0</span></div>
-                <div class="tab">Staff <span>10</span></div>
-                <div class="tab">Parents <span>05</span></div>
-            </div>
+           
+<div class="tabs">
 
+    <div class="tab active" onclick="showTab('students')">
+        Students <span>10</span>
+    </div>
+
+    <div class="tab" onclick="showTab('staff')">
+        Staff <span>10</span>
+    </div>
+
+    <div class="tab" onclick="showTab('parents')">
+        Parents <span>5</span>
+    </div>
+
+</div>
+
+<!-- STUDENT TABLE -->
+
+<div id="students" class="table-section"  style="display:none;">
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>ID</th>
+                    <th>Grade</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Sakthi</td>
+                    <td>ST101</td>
+                    <td>Grade 5</td>
+                    <td>Active</td>
+                </tr>
+
+                <tr>
+                    <td>John</td>
+                    <td>ST102</td>
+                    <td>Grade 6</td>
+                    <td>Active</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- STAFF TABLE -->
+
+<div id="staff" class="table-section" style="display:none;">
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Staff Name</th>
+                    <th>ID</th>
+                    <th>Department</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Sarah Johnson</td>
+                    <td>SF201</td>
+                    <td>Mathematics</td>
+                    <td>Active</td>
+                </tr>
+
+                <tr>
+                    <td>Michael</td>
+                    <td>SF202</td>
+                    <td>Science</td>
+                    <td>Active</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- PARENT TABLE -->
+
+<div id="parents" class="table-section" style="display:none;">
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Parent Name</th>
+                    <th>Student</th>
+                    <th>Phone</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Rohini</td>
+                    <td>Sakthi</td>
+                    <td>9876543210</td>
+                    <td>Active</td>
+                </tr>
+
+                <tr>
+                    <td>David</td>
+                    <td>John</td>
+                    <td>9876541111</td>
+                    <td>Active</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+            
+        
             <div class="filters-section">
                 <div class="search-table">
                     <i class="fa-solid fa-magnifying-glass"></i>
@@ -723,6 +887,31 @@
 
         // Bootstrapping UI runtime rendering state
         window.onload = () => renderTable();
+
+function showTab(tabName) {
+
+    // எல்லா section-யும் hide
+
+    document.getElementById("students").style.display = "none";
+    document.getElementById("staff").style.display = "none";
+    document.getElementById("parents").style.display = "none";
+
+    // click பண்ணின section மட்டும் show
+
+    document.getElementById(tabName).style.display = "block";
+}
+
+
+logoutBtn.addEventListener("click", function () {
+
+    const confirmLogout = confirm("Are you sure you want to logout?");
+
+    if(confirmLogout){
+        window.location.href = "login.html";
+    }
+
+});
+
     </script>
 </body>
 </html>
